@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 #
 # BibleOrgSysGlobals.py for BibleBooksCodes
 #
@@ -86,17 +85,16 @@ Contains functions:
     briefDemo()
     fullDemo()
 """
-from gettext import gettext as _
-from typing import List, Tuple, Optional, Union
-import sys
+import configparser
 import logging
 import os.path
-from pathlib import Path
 import pickle
-from datetime import datetime
+import sys
 import unicodedata
 from argparse import ArgumentParser, Namespace
-import configparser
+from datetime import datetime
+from gettext import gettext as _
+from pathlib import Path
 
 # pwd:Optional[Any] # Should be Module
 try: import pwd
@@ -200,7 +198,7 @@ LEVEL_NAME_DICT = { 'Quiet':1, 'Q':1,
                     'Verbose':4, 'V':4,
                     'Never': 5, # Will only ever print if increaseLevel is set
                     }
-def vPrint( requestedLevel:Union[int,str], increaseLevel:Union[bool,int], *args, **kwargs ) -> None:
+def vPrint( requestedLevel:int | str, increaseLevel:bool | int, *args, **kwargs ) -> None:
     """
     verbose print -- intended for user notifications
                     (unlike the following two functions intended for programmers).
@@ -220,7 +218,7 @@ def vPrint( requestedLevel:Union[int,str], increaseLevel:Union[bool,int], *args,
         print( *args, **kwargs )
 # end of BibleOrgSysGlobals.vPrint function
 
-def dPrint( requestedLevel:Union[int,str], increaseLevel:Union[bool,int], *args, **kwargs ) -> None:
+def dPrint( requestedLevel:int | str, increaseLevel:bool | int, *args, **kwargs ) -> None:
     """
     debug print -- intended for debug display of internal variables.
 
@@ -235,7 +233,7 @@ def dPrint( requestedLevel:Union[int,str], increaseLevel:Union[bool,int], *args,
     vPrint( requestedLevel, increaseLevel, *args, **kwargs )
 # end of BibleOrgSysGlobals.dPrint function
 
-def fnPrint( increaseLevel:Union[bool,int], *args, **kwargs ) -> None:
+def fnPrint( increaseLevel:bool | int, *args, **kwargs ) -> None:
     """
     function print -- intended only for function introduction notifications
                         for debugging of programme flow.
@@ -260,7 +258,7 @@ def fnPrint( increaseLevel:Union[bool,int], *args, **kwargs ) -> None:
 ##########################################################################################################
 #
 
-def findHomeFolderpath() -> Optional[Path]:
+def findHomeFolderpath() -> Path | None:
     """
     Attempt to find the path to the user's home folder and return it.
     """
@@ -358,7 +356,7 @@ loggingConsoleFormat = '%(levelname)s: %(message)s'
 loggingShortFormat = '%(levelname)8s: %(message)s'
 loggingLongFormat = '%(asctime)s %(levelname)8s: %(message)s'
 
-def setupLoggingToFile( SHORT_PROGRAM_NAMEParameter:str, programVersionParameter:str, folderpath:Optional[Path]=None ) -> None:
+def setupLoggingToFile( SHORT_PROGRAM_NAMEParameter:str, programVersionParameter:str, folderpath:Path | None=None ) -> None:
     """
     Sets up the main logfile for the program and returns the full pathname.
 
@@ -387,7 +385,7 @@ def setupLoggingToFile( SHORT_PROGRAM_NAMEParameter:str, programVersionParameter
     # In Windows, doesn't seem to create the log file, even if given a filename rather than a filepath
     setLevel = logging.DEBUG if debugFlag else logging.INFO
     if DEBUGGING_THIS_MODULE: # otherwise the list of strings isn't declared above
-        dPrint( 'Verbose', DEBUGGING_THIS_MODULE, "BibleOrgSysGlobals.setBasicConfig to( {!r}, {}={}, {!r}, {!r} )".format( filepath, setLevel, LOGGING_NAME_DICT[setLevel], loggingLongFormat, loggingDateFormat ) )
+        dPrint( 'Verbose', DEBUGGING_THIS_MODULE, f"BibleOrgSysGlobals.setBasicConfig to( {filepath!r}, {setLevel}={LOGGING_NAME_DICT[setLevel]}, {loggingLongFormat!r}, {loggingDateFormat!r} )" )
     # NOTE: This call to basicConfig MUST occur BEFORE any modules make any logging calls
     #   i.e., be careful of putting executable calls at module level that might log at module load time
     logging.basicConfig( filename=filepath, level=setLevel, format=loggingLongFormat, datefmt=loggingDateFormat )
@@ -396,7 +394,7 @@ def setupLoggingToFile( SHORT_PROGRAM_NAMEParameter:str, programVersionParameter
 # end of BibleOrgSysGlobals.setupLoggingToFile
 
 
-def addConsoleLogging( consoleLoggingLevel:Optional[int]=None ) -> None:
+def addConsoleLogging( consoleLoggingLevel:int | None=None ) -> None:
     """
     Adds a handler to also send ERROR and higher to console (depending on verbosity)
     """
@@ -412,18 +410,18 @@ def addConsoleLogging( consoleLoggingLevel:Optional[int]=None ) -> None:
         else: # Quiet or normal
             consoleLoggingLevel = logging.ERROR
     if DEBUGGING_THIS_MODULE: # otherwise the list of strings isn't declared above
-        vPrint( 'Verbose', DEBUGGING_THIS_MODULE, "  addConsoleLogging setting it to {}={}".format( consoleLoggingLevel, LOGGING_NAME_DICT[consoleLoggingLevel] ) )
+        vPrint( 'Verbose', DEBUGGING_THIS_MODULE, f"  addConsoleLogging setting it to {consoleLoggingLevel}={LOGGING_NAME_DICT[consoleLoggingLevel]}" )
     stderrHandler.setLevel( consoleLoggingLevel )
     root = logging.getLogger()  # No param means get the root logger
     root.addHandler(stderrHandler)
 # end of BibleOrgSysGlobals.addConsoleLogging
 
 
-def addLogfile( projectName:str, folderName:Optional[Path]=None ) -> Tuple[Path,logging.FileHandler]:
+def addLogfile( projectName:str, folderName:Path | None=None ) -> tuple[Path,logging.FileHandler]:
     """
     Adds an extra project specific log file to the logger.
     """
-    fnPrint( DEBUGGING_THIS_MODULE, "BibleOrgSysGlobals.addLogfile( {}, {} )".format( projectName, folderName ) )
+    fnPrint( DEBUGGING_THIS_MODULE, f"BibleOrgSysGlobals.addLogfile( {projectName}, {folderName} )" )
 
     filename = projectName + '_log.txt'
     if folderName is None: folderName = DEFAULT_WRITEABLE_LOG_FOLDERPATH
@@ -455,7 +453,7 @@ def removeLogfile( projectHandler ) -> None:
     """
     Removes the project specific logger.
     """
-    fnPrint( DEBUGGING_THIS_MODULE, "BibleOrgSysGlobals.removeLogfile( {} )".format( projectHandler ) )
+    fnPrint( DEBUGGING_THIS_MODULE, f"BibleOrgSysGlobals.removeLogfile( {projectHandler} )" )
 
     root = logging.getLogger()  # No param means get the root logger
     root.removeHandler( projectHandler )
@@ -519,10 +517,10 @@ def getLatestPythonModificationDate() -> str:
 def printUnicodeInfo( text:str, description:str ) -> None:
     """
     """
-    fnPrint( DEBUGGING_THIS_MODULE, "{}:".format( description ) )
+    fnPrint( DEBUGGING_THIS_MODULE, f"{description}:" )
     for j,char in enumerate(text):
-        dPrint( 'Quiet', DEBUGGING_THIS_MODULE, "{:2} {:04x} {} {!r}   (cat={} bid={} comb={} mirr={})" \
-            .format(j, ord(char), unicodedata.name(char), char, unicodedata.category(char), unicodedata.bidirectional(char), unicodedata.combining(char), unicodedata.mirrored(char) ) )
+        dPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"{j:2} {ord(char):04x} {unicodedata.name(char)} {char!r}   (cat={unicodedata.category(char)} bid={unicodedata.bidirectional(char)} comb={unicodedata.combining(char)} mirr={unicodedata.mirrored(char)})" \
+             )
 
 ##########################################################################################################
 #
@@ -635,11 +633,11 @@ def removeAccents( someString:str ) -> str:
 # Make a backup copy of a file that's about to be written by renaming it
 #   Note that this effectively "deletes" the file.
 
-def backupAnyExistingFile( filenameOrFilepath:Union[Path,str], numBackups:int=1, extension:str='bak' ) -> None:
+def backupAnyExistingFile( filenameOrFilepath:Path | str, numBackups:int=1, extension:str='bak' ) -> None:
     """
     Make a backup copy/copies of a file if it exists.
     """
-    fnPrint( DEBUGGING_THIS_MODULE, "backupAnyExistingFile( {!r}, {}, {!r} )".format( filenameOrFilepath, numBackups, extension ) )
+    fnPrint( DEBUGGING_THIS_MODULE, f"backupAnyExistingFile( {filenameOrFilepath!r}, {numBackups}, {extension!r} )" )
     if debugFlag and DEBUGGING_THIS_MODULE:
         assert not str(filenameOrFilepath).lower().endswith( '.bak' )
 
@@ -649,7 +647,7 @@ def backupAnyExistingFile( filenameOrFilepath:Union[Path,str], numBackups:int=1,
         destination = str(filenameOrFilepath) + extension + ('' if n==1 else str(n))
         if os.access( source, os.F_OK ):
             if n==1 and debugFlag:
-                logging.info( "backupAnyExistingFile: {!r} already exists -- renaming it first!".format( source ) )
+                logging.info( f"backupAnyExistingFile: {source!r} already exists -- renaming it first!" )
             if os.access( destination, os.F_OK ): os.remove( destination )
             os.rename( source, destination )
 # end of BibleOrgSysGlobals.backupAnyExistingFile
@@ -751,8 +749,8 @@ def fileCompare( filename1, filename2, folder1=None, folder2=None, printFlag=Tru
     filepath2 = Path( folder2, filename2 ) if folder2 else filename2
     if verbosityLevel > 1:
         if filename1==filename2:
-            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Comparing {!r} files in folders {!r} and {!r}…".format( filename1, folder1, folder2 ) )
-        else: vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Comparing files {!r} and {!r}…".format( filename1, filename2 ) )
+            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Comparing {filename1!r} files in folders {folder1!r} and {folder2!r}…" )
+        else: vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Comparing files {filename1!r} and {filename2!r}…" )
 
     # Do a preliminary check on the readability of our files
     if not os.access( filepath1, os.R_OK ):
@@ -790,7 +788,7 @@ def fileCompare( filename1, filename2, folder1=None, folder2=None, printFlag=Tru
     len1, len2 = len(lines1), len(lines2 )
     equalFlag = True
     if len1 != len2:
-        if printFlag: vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Count of lines differ: file1={}, file2={}".format( len1, len2 ) )
+        if printFlag: vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Count of lines differ: file1={len1}, file2={len2}" )
         equalFlag = False
 
     # Now compare the actual lines
@@ -798,13 +796,13 @@ def fileCompare( filename1, filename2, folder1=None, folder2=None, printFlag=Tru
     for k in range( min( len1, len2 ) ):
         if lines1[k] != lines2[k]:
             if printFlag:
-                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "  {}a:{!r} ({} chars)\n  {}b:{!r} ({} chars)" \
-                    .format( k+1, lines1[k], len(lines1[k]), k+1, lines2[k], len(lines2[k]) ) )
+                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"  {k+1}a:{lines1[k]!r} ({len(lines1[k])} chars)\n  {k+1}b:{lines2[k]!r} ({len(lines2[k])} chars)" \
+                     )
             equalFlag = False
             diffCount += 1
             if diffCount > exitCount:
                 if printFlag and verbosityLevel > 1:
-                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "fileCompare: stopped comparing after {} mismatches".format( exitCount ) )
+                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"fileCompare: stopped comparing after {exitCount} mismatches" )
                 break
 
     return equalFlag
@@ -820,8 +818,8 @@ def fileCompareUSFM( filename1, filename2, folder1=None, folder2=None, printFlag
     filepath2 = Path( folder2, filename2 ) if folder2 else filename2
     if verbosityLevel > 1:
         if filename1==filename2:
-            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Comparing USFM {!r} files in folders {!r} and {!r}…".format( filename1, folder1, folder2 ) )
-        else: vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Comparing USFM files {!r} and {!r}…".format( filename1, filename2 ) )
+            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Comparing USFM {filename1!r} files in folders {folder1!r} and {folder2!r}…" )
+        else: vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Comparing USFM files {filename1!r} and {filename2!r}…" )
 
     # Do a preliminary check on the readability of our files
     if not os.access( filepath1, os.R_OK ):
@@ -859,7 +857,7 @@ def fileCompareUSFM( filename1, filename2, folder1=None, folder2=None, printFlag
     len1, len2 = len(lines1), len(lines2 )
     equalFlag = True
     if len1 != len2:
-        if printFlag: vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Count of lines differ: file1={}, file2={}".format( len1, len2 ) )
+        if printFlag: vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Count of lines differ: file1={len1}, file2={len2}" )
         equalFlag = False
 
     # Now compare the actual lines
@@ -881,13 +879,13 @@ def fileCompareUSFM( filename1, filename2, folder1=None, folder2=None, printFlag
             else: adjustedLine2 = adjustedLine2.replace( '\\'+unnumbered+' ', '\\'+numbered+' ' )
         if adjustedLine1 != adjustedLine2:
             if printFlag:
-                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "  {}:{} {}a:{!r} ({} chars)\n  {}:{} {}b:{!r} ({} chars)" \
-                    .format( C, V, k+1, originalLine1, len(originalLine1), C, V, k+1, originalLine2, len(originalLine1) ) )
+                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"  {C}:{V} {k+1}a:{originalLine1!r} ({len(originalLine1)} chars)\n  {C}:{V} {k+1}b:{originalLine2!r} ({len(originalLine1)} chars)" \
+                     )
             equalFlag = False
             diffCount += 1
             if diffCount > exitCount:
                 if printFlag and verbosityLevel > 1:
-                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "fileCompare: stopped comparing after {} mismatches".format( exitCount ) )
+                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"fileCompare: stopped comparing after {exitCount} mismatches" )
                 break
 
     return equalFlag
@@ -902,8 +900,8 @@ def fileCompareXML( filename1, filename2, folder1=None, folder2=None, printFlag=
     filepath2 = Path( folder2, filename2 ) if folder2 else filename2
     if verbosityLevel > 1:
         if filename1==filename2:
-            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Comparing XML {!r} files in folders {!r} and {!r}…".format( filename1, folder1, folder2 ) )
-        else: vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Comparing XML files {!r} and {!r}…".format( filename1, filename2 ) )
+            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Comparing XML {filename1!r} files in folders {folder1!r} and {folder2!r}…" )
+        else: vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Comparing XML files {filename1!r} and {filename2!r}…" )
 
     # Do a preliminary check on the readability of our files
     if not os.access( filepath1, os.R_OK ):
@@ -924,70 +922,66 @@ def fileCompareXML( filename1, filename2, folder1=None, folder2=None, printFlag=
         nonlocal diffCount, location
         if element1.tag != element2.tag:
             if printFlag:
-                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Element tags differ ({!r} and {!r})".format( element1.tag, element2.tag ) )
+                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Element tags differ ({element1.tag!r} and {element2.tag!r})" )
                 vPrint( 'Info', DEBUGGING_THIS_MODULE, "  at", location )
             diffCount += 1
             if diffCount > exitCount: return
-            location.append( "{}/{}".format( element1.tag, element2.tag ) )
+            location.append( f"{element1.tag}/{element2.tag}" )
         else: location.append( element1.tag )
         attribs1, attribs2 = element1.items(), element2.items()
         if len(attribs1) != len(attribs2):
             if printFlag:
-                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Number of attributes differ ({} and {})".format( len(attribs1), len(attribs2) ) )
+                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Number of attributes differ ({len(attribs1)} and {len(attribs2)})" )
                 vPrint( 'Info', DEBUGGING_THIS_MODULE, "  at", location )
             diffCount += 1
             if diffCount > exitCount: return
         for avPair in attribs1:
             if avPair not in attribs2:
                 if printFlag:
-                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "File1 has {} but not in file2 {}".format( avPair, attribs2 ) )
+                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"File1 has {avPair} but not in file2 {attribs2}" )
                     vPrint( 'Info', DEBUGGING_THIS_MODULE, "  at", location )
                 diffCount += 1
                 if diffCount > exitCount: return
         for avPair in attribs2:
             if avPair not in attribs1:
                 if printFlag:
-                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "File2 has {} but not in file1 {}".format( avPair, attribs1 ) )
+                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"File2 has {avPair} but not in file1 {attribs1}" )
                     vPrint( 'Info', DEBUGGING_THIS_MODULE, "  at", location )
                 diffCount += 1
                 if diffCount > exitCount: return
         if element1.text != element2.text:
             if ignoreWhitespace:
-                if element1.text is None and not element2.text.strip(): pass
-                elif element2.text is None and not element1.text.strip(): pass
-                elif element1.text and element2.text and element1.text.strip()==element2.text.strip(): pass
+                if element1.text is None and not element2.text.strip() or element2.text is None and not element1.text.strip() or element1.text and element2.text and element1.text.strip()==element2.text.strip(): pass
                 else:
                     if printFlag:
-                        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Element text differs:\n {!r}\n {!r}".format( element1.text, element2.text ) )
+                        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Element text differs:\n {element1.text!r}\n {element2.text!r}" )
                         vPrint( 'Info', DEBUGGING_THIS_MODULE, "  at", location )
                     diffCount += 1
                     if diffCount > exitCount: return
             else:
                 if printFlag:
-                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Element text differs:\n {!r}\n {!r}".format( element1.text, element2.text ) )
+                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Element text differs:\n {element1.text!r}\n {element2.text!r}" )
                     vPrint( 'Info', DEBUGGING_THIS_MODULE, "  at", location )
                 diffCount += 1
                 if diffCount > exitCount: return
         if element1.tail != element2.tail:
             if ignoreWhitespace:
-                if element1.tail is None and not element2.tail.strip(): pass
-                elif element2.tail is None and not element1.tail.strip(): pass
-                elif element1.tail and element2.tail and element1.tail.strip()==element2.tail.strip(): pass
+                if element1.tail is None and not element2.tail.strip() or element2.tail is None and not element1.tail.strip() or element1.tail and element2.tail and element1.tail.strip()==element2.tail.strip(): pass
                 else:
                     if printFlag:
-                        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Element tail differs:\n {!r}\n {!r}".format( element1.tail, element2.tail ) )
+                        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Element tail differs:\n {element1.tail!r}\n {element2.tail!r}" )
                         vPrint( 'Info', DEBUGGING_THIS_MODULE, "  at", location )
                     diffCount += 1
                     if diffCount > exitCount: return
             else:
                 if printFlag:
-                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Element tail differs:\n {!r}\n {!r}".format( element1.tail, element2.tail ) )
+                    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Element tail differs:\n {element1.tail!r}\n {element2.tail!r}" )
                     vPrint( 'Info', DEBUGGING_THIS_MODULE, "  at", location )
                 diffCount += 1
                 if diffCount > exitCount: return
         if len(element1) != len(element2):
             if printFlag:
-                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Number of subelements differ ({} and {})".format( len(element1), len(element2) ) )
+                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Number of subelements differ ({len(element1)} and {len(element2)})" )
                 vPrint( 'Info', DEBUGGING_THIS_MODULE, "  at", location )
             diffCount += 1
             if diffCount > exitCount: return
@@ -998,7 +992,7 @@ def fileCompareXML( filename1, filename2, folder1=None, folder2=None, printFlag=
 
     # Compare the files
     diffCount = 0
-    location:List[str] = []
+    location:list[str] = []
     compareElements( tree1, tree2 )
     if diffCount:
         vPrint( 'Normal', DEBUGGING_THIS_MODULE, "{} differences discovered.".format( diffCount if diffCount<=exitCount else 'Many' ) )
@@ -1024,11 +1018,11 @@ def elementStr( element, level:int=0 ):
     for attrib,value in element.items():
         if printed: resultStr += ','
         else: resultStr += 'Attribs: '; printed = True
-        resultStr += '{}={!r}'.format( attrib, value )
+        resultStr += f'{attrib}={value!r}'
 
     if element.text is not None:
         if resultStr[-1] != ' ': resultStr += ' '
-        resultStr += 'Text={!r}'.format( element.text )
+        resultStr += f'Text={element.text!r}'
 
     # Now do subelements
     printed = False
@@ -1041,7 +1035,7 @@ def elementStr( element, level:int=0 ):
 
     if element.tail is not None:
         if resultStr[-1] != ' ': resultStr += ' '
-        resultStr += 'Tail={!r}'.format( element.tail )
+        resultStr += f'Tail={element.tail!r}'
     return resultStr
 # end of BibleOrgSysGlobals.elementStr
 
@@ -1187,7 +1181,7 @@ def applyStringAdjustments( originalText, adjustmentList ):
         lenFS, lenRS = len(findStr), len(replaceStr)
         if debugFlag: assert text[ix+offset:ix+offset+lenFS] == findStr # Our find string must be there
         elif text[ix+offset:ix+offset+lenFS] != findStr:
-            logging.error( "applyStringAdjustments programming error -- given bad data for {!r}: {}".format( originalText, adjustmentList ) )
+            logging.error( f"applyStringAdjustments programming error -- given bad data for {originalText!r}: {adjustmentList}" )
         #dPrint( 'Quiet', DEBUGGING_THIS_MODULE, "before", repr(text) )
         text = text[:ix+offset] + replaceStr + text[ix+offset+lenFS:]
         #dPrint( 'Quiet', DEBUGGING_THIS_MODULE, " after", repr(text) )
@@ -1239,15 +1233,14 @@ def stripWordEndsPunctuation( wordToken:str ) -> str:
 # end of BibleOrgSysGlobals.stripWordEndsPunctuation
 
 
-def removeStringEndings( originalText:str, endingsList:List[str] ) -> str:
+def removeStringEndings( originalText:str, endingsList:list[str] ) -> str:
     """
     Go through the given list of endings (in order)
         and remove any endings from the end of the string.
     """
     newText = originalText
     for ending in endingsList:
-        if newText.endswith( ending ):
-            newText = newText[:-len(ending)]
+        newText = newText.removesuffix(ending)
     return newText
 # end of BibleOrgSysGlobals.stripWordEndsPunctuation
 
@@ -1302,8 +1295,8 @@ def pickleObject( theObject, filename, folderName=None, disassembleObjectFlag=Fa
         try:
             pickle.dump( theObject, pickleOutputFile, pickle.HIGHEST_PROTOCOL )
         except pickle.PicklingError as err:
-            logging.error( "BibleOrgSysGlobals: Unexpected error in pickleObject: {0} {1}".format( sys.exc_info()[0], err ) )
-            logging.critical( "BibleOrgSysGlobals.pickleObject: Unable to pickle into {}".format( filename ) )
+            logging.error( f"BibleOrgSysGlobals: Unexpected error in pickleObject: {sys.exc_info()[0]} {err}" )
+            logging.critical( f"BibleOrgSysGlobals.pickleObject: Unable to pickle into {filename}" )
             return False
     return True
 # end of BibleOrgSysGlobals.pickleObject
@@ -1346,7 +1339,7 @@ def setup( shortProgName:str, progVersion:str, lastModDate:str='', loggingFolder
 
     # Handle command line parameters
     parser = ArgumentParser( description='{} v{} {} {}'.format( shortProgName, progVersion, _("last modified"), lastModDate ) )
-    parser.add_argument( '--version', action='version', version='v{}'.format( progVersion ) )
+    parser.add_argument( '--version', action='version', version=f'v{progVersion}' )
     return parser
 # end of BibleOrgSysGlobals.setup
 
@@ -1451,7 +1444,7 @@ def addStandardOptionsAndProcess( parserObject, exportAvailable=False ) -> None:
     Determine multiprocessing strategy.
     """
     global commandLineArguments
-    fnPrint( DEBUGGING_THIS_MODULE, "BibleOrgSysGlobals.addStandardOptionsAndProcess( …, {} )".format( exportAvailable ) )
+    fnPrint( DEBUGGING_THIS_MODULE, f"BibleOrgSysGlobals.addStandardOptionsAndProcess( …, {exportAvailable} )" )
 
     verbosityGroup = parserObject.add_argument_group( 'Verbosity Group', 'Console verbosity controls' )
     mainVerbosityGroup = verbosityGroup.add_mutually_exclusive_group()
@@ -1494,7 +1487,7 @@ def addStandardOptionsAndProcess( parserObject, exportAvailable=False ) -> None:
         if maxProcesses > 1:
             dPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"DEBUG/SINGLE MODE: Reducing maxProcesses from {maxProcesses} down to 1" )
         maxProcesses = 1 # Limit to one process
-        dPrint( 'Quiet', DEBUGGING_THIS_MODULE, "commandLineArguments: {}".format( commandLineArguments ) )
+        dPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"commandLineArguments: {commandLineArguments}" )
 # end of BibleOrgSysGlobals.addStandardOptionsAndProcess
 
 
@@ -1523,9 +1516,9 @@ def elapsedTime( startTime ):
     minutes = seconds / 60.0
     hours = minutes / 60.0
     if minutes > 90:
-        return '{0:.2g} hours'.format( hours ).lstrip()
+        return f'{hours:.2g} hours'.lstrip()
     if seconds > 90:
-        return '{0:.2g} minutes'.format( minutes ).lstrip()
+        return f'{minutes:.2g} minutes'.lstrip()
     secondsString = str(seconds)
     return secondsString + (' second' if secondsString=='1' else ' seconds')
 # end of elapsedTime
@@ -1573,37 +1566,37 @@ def briefDemo() -> None:
 
     # Demonstrate peekAtFirstLine function
     line1a = peekIntoFile( BOS_SOURCE_BASE_FOLDERPATH.joinpath( 'Bible.py' ), numLines=2 ) # Simple filename
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "\nBible.py starts with {!r}".format( line1a ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"\nBible.py starts with {line1a!r}" )
     line1b = peekIntoFile( 'README.rst', BOS_LIBRARY_BASE_FOLDERPATH, 3 ) # Filename and folderName
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "README.rst starts with {!r}".format( line1b ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"README.rst starts with {line1b!r}" )
     line1c = peekIntoFile( BOS_DATAFILES_FOLDERPATH.joinpath( 'BibleBooksCodes.xml' ) ) # Filepath
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "BibleBooksCodes.xml starts with {!r}".format( line1c ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"BibleBooksCodes.xml starts with {line1c!r}" )
 
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "\nFirst one made string safe: {!r}".format( makeSafeString( line1a[0] ) ) )
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "First one made filename safe: {!r}".format( makeSafeFilename( line1a[0] ) ) )
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Last one made string safe: {!r}".format( makeSafeString( line1c ) ) )
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Last one made filename safe: {!r}".format( makeSafeFilename( line1c ) ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"\nFirst one made string safe: {makeSafeString( line1a[0] )!r}" )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"First one made filename safe: {makeSafeFilename( line1a[0] )!r}" )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Last one made string safe: {makeSafeString( line1c )!r}" )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Last one made filename safe: {makeSafeFilename( line1c )!r}" )
 
     accentedString1 = 'naïve café'
     dan11 = "בִּשְׁנַ֣ת שָׁל֔וֹשׁ לְמַלְכ֖וּת יְהוֹיָקִ֣ים מֶֽלֶךְ־יְהוּדָ֑ה בָּ֣א נְבוּכַדְנֶאצַּ֧ר מֶֽלֶךְ־בָּבֶ֛ל יְרוּשָׁלִַ֖ם וַיָּ֥צַר עָלֶֽיהָ ׃"
     vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "\nRemoving accents…" )
     for accentedString in ( accentedString1, dan11, ):
         for thisAccentedString in ( accentedString, accentedString.lower(), accentedString.upper(), ):
-            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "  Given: {}".format( thisAccentedString ) )
-            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "    removeAccents gave: {}".format( removeAccents( thisAccentedString ) ) )
+            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"  Given: {thisAccentedString}" )
+            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"    removeAccents gave: {removeAccents( thisAccentedString )}" )
     for accentedChar in ACCENT_DICT:
         got = removeAccents(accentedChar)
         wanted = ACCENT_DICT[accentedChar]
-        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "  Given: {!r} got {!r}{}".format( accentedChar, got, '' if got==wanted else ' (hoped for {!r})'.format( wanted ) ) )
+        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "  Given: {!r} got {!r}{}".format( accentedChar, got, '' if got==wanted else f' (hoped for {wanted!r})' ) )
 
     longText = "The quick brown fox jumped over the lazy brown dog."
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "\nGiven: {}".format( longText ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"\nGiven: {longText}" )
     adjustments = [(36,'lazy','fat'),(0,'The','A'),(20,'jumped','tripped'),(4,'','very '),(10,'brown','orange')]
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "  {!r}->adj->{!r}".format( longText, applyStringAdjustments( longText, adjustments ) ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"  {longText!r}->adj->{applyStringAdjustments( longText, adjustments )!r}" )
 
     vPrint( 'Quiet', DEBUGGING_THIS_MODULE, '\nstripWordPunctuation() tests…' )
     for someText in ( '(hello', 'again', '(hello)', '"Hello"', 'there)', 'you(sg)', 'you(pl),', '(we(incl))!', '(in)front', '(in)front.', '(wow).', '(wow.)', 'it_work(s)', 'it_work(s)_now!', 'Is_','he','still','_alive?', ):
-        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, '  {!r} -> {!r}'.format( someText, stripWordEndsPunctuation(someText) ) )
+        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f'  {someText!r} -> {stripWordEndsPunctuation(someText)!r}' )
 
     vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "\ncpu_count", os.cpu_count() )
 # end of BibleOrgSysGlobals.briefDemo
@@ -1617,37 +1610,37 @@ def fullDemo() -> None:
 
     # Demonstrate peekAtFirstLine function
     line1a = peekIntoFile( BOS_SOURCE_BASE_FOLDERPATH.joinpath( 'Bible.py' ), numLines=2 ) # Simple filename
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "\nBible.py starts with {!r}".format( line1a ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"\nBible.py starts with {line1a!r}" )
     line1b = peekIntoFile( 'README.rst', BOS_LIBRARY_BASE_FOLDERPATH, 3 ) # Filename and folderName
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "README.rst starts with {!r}".format( line1b ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"README.rst starts with {line1b!r}" )
     line1c = peekIntoFile( BOS_DATAFILES_FOLDERPATH.joinpath( 'BibleBooksCodes.xml' ) ) # Filepath
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "BibleBooksCodes.xml starts with {!r}".format( line1c ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"BibleBooksCodes.xml starts with {line1c!r}" )
 
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "\nFirst one made string safe: {!r}".format( makeSafeString( line1a[0] ) ) )
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "First one made filename safe: {!r}".format( makeSafeFilename( line1a[0] ) ) )
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Last one made string safe: {!r}".format( makeSafeString( line1c ) ) )
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Last one made filename safe: {!r}".format( makeSafeFilename( line1c ) ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"\nFirst one made string safe: {makeSafeString( line1a[0] )!r}" )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"First one made filename safe: {makeSafeFilename( line1a[0] )!r}" )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Last one made string safe: {makeSafeString( line1c )!r}" )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Last one made filename safe: {makeSafeFilename( line1c )!r}" )
 
     accentedString1 = 'naïve café'
     dan11 = "בִּשְׁנַ֣ת שָׁל֔וֹשׁ לְמַלְכ֖וּת יְהוֹיָקִ֣ים מֶֽלֶךְ־יְהוּדָ֑ה בָּ֣א נְבוּכַדְנֶאצַּ֧ר מֶֽלֶךְ־בָּבֶ֛ל יְרוּשָׁלִַ֖ם וַיָּ֥צַר עָלֶֽיהָ ׃"
     vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "\nRemoving accents…" )
     for accentedString in ( accentedString1, dan11, ):
         for thisAccentedString in ( accentedString, accentedString.lower(), accentedString.upper(), ):
-            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "  Given: {}".format( thisAccentedString ) )
-            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "    removeAccents gave: {}".format( removeAccents( thisAccentedString ) ) )
+            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"  Given: {thisAccentedString}" )
+            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"    removeAccents gave: {removeAccents( thisAccentedString )}" )
     for accentedChar in ACCENT_DICT:
         got = removeAccents(accentedChar)
         wanted = ACCENT_DICT[accentedChar]
-        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "  Given: {!r} got {!r}{}".format( accentedChar, got, '' if got==wanted else ' (hoped for {!r})'.format( wanted ) ) )
+        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "  Given: {!r} got {!r}{}".format( accentedChar, got, '' if got==wanted else f' (hoped for {wanted!r})' ) )
 
     longText = "The quick brown fox jumped over the lazy brown dog."
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "\nGiven: {}".format( longText ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"\nGiven: {longText}" )
     adjustments = [(36,'lazy','fat'),(0,'The','A'),(20,'jumped','tripped'),(4,'','very '),(10,'brown','orange')]
-    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "  {!r}->adj->{!r}".format( longText, applyStringAdjustments( longText, adjustments ) ) )
+    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"  {longText!r}->adj->{applyStringAdjustments( longText, adjustments )!r}" )
 
     vPrint( 'Quiet', DEBUGGING_THIS_MODULE, '\nstripWordPunctuation() tests…' )
     for someText in ( '(hello', 'again', '(hello)', '"Hello"', 'there)', 'you(sg)', 'you(pl),', '(we(incl))!', '(in)front', '(in)front.', '(wow).', '(wow.)', 'it_work(s)', 'it_work(s)_now!', 'Is_','he','still','_alive?', ):
-        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, '  {!r} -> {!r}'.format( someText, stripWordEndsPunctuation(someText) ) )
+        vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f'  {someText!r} -> {stripWordEndsPunctuation(someText)!r}' )
 
     vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "\ncpu_count", os.cpu_count() )
 # end of BibleOrgSysGlobals.fullDemo

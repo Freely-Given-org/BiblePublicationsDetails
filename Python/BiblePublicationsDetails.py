@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 #
 # BiblePublicationsDetails.py
 #
@@ -54,14 +53,12 @@ BibleOrganisationalSystem class:
     getAbsoluteVerseNumber( self, BBB:str, C, V )
     convertAbsoluteVerseNumber( self, avNumber )
 """
-from gettext import gettext as _
 import logging
 import os
+from gettext import gettext as _
 
 import BibleOrgSysGlobals
-from BibleOrgSysGlobals import fnPrint, vPrint, dPrint
-
-
+from BibleOrgSysGlobals import dPrint, fnPrint, vPrint
 
 LAST_MODIFIED_DATE = '2022-08-18' # by RJH
 SHORT_PROGRAM_NAME = "BiblePublicationsDetails"
@@ -112,7 +109,9 @@ class BiblePublicationsDetails:
                     self.__dataDict, self.__indexDict, self.__combinedIndexDict = result
                     return self # So this command can be chained after the object creation
             # else: # We have to load the XML (much slower)
-            from BibleOrgSys.Reference.Converters.BiblePublicationsDetailsConverter import BiblePublicationsDetailsConverter
+            from BibleOrgSys.Reference.Converters.BiblePublicationsDetailsConverter import (
+                BiblePublicationsDetailsConverter,
+            )
             if XMLFileOrFilepath is not None: logging.warning( _("Bible organisational systems are already loaded -- your given filepath of {!r} was ignored").format(XMLFileOrFilepath) )
             bosc = BiblePublicationsDetailsConverter()
             bosc.loadAndValidate( XMLFileOrFilepath ) # Load the XML (if not done already)
@@ -131,14 +130,14 @@ class BiblePublicationsDetails:
         @rtype: string
         """
         result = "BiblePublicationsDetails object"
-        result += ('\n' if result else '') + "  Number of entries = {}".format( len(self.__dataDict) )
+        result += ('\n' if result else '') + f"  Number of entries = {len(self.__dataDict)}"
         if BibleOrgSysGlobals.verbosityLevel > 1: # Do a bit of extra analysis
             counters = {}
             for possibleType in BibleOrgSysGlobals.ALLOWED_ORGANISATIONAL_TYPES: counters[possibleType] = 0
             for systemName, data in self.__dataDict.items():
                 counters[data["type"]] += 1
             for possibleType in BibleOrgSysGlobals.ALLOWED_ORGANISATIONAL_TYPES:
-                if counters[possibleType]: result += "    {} {}(s)".format( counters[possibleType], possibleType )
+                if counters[possibleType]: result += f"    {counters[possibleType]} {possibleType}(s)"
         return result
     # end of BiblePublicationsDetails.__str__
 
@@ -175,7 +174,7 @@ class BiblePublicationsDetails:
 
         Returns the system dictionary.
         """
-        fnPrint( DEBUGGING_THIS_MODULE, "getOrganisationalSystem( {} )".format( repr(systemName) ) )
+        fnPrint( DEBUGGING_THIS_MODULE, f"getOrganisationalSystem( {systemName!r} )" )
         assert systemName
         assert isinstance( systemName, str )
 
@@ -206,7 +205,7 @@ class BiblePublicationsDetails:
         """
         Gets a value for the system.
         """
-        fnPrint( DEBUGGING_THIS_MODULE, "getOrganisationalSystemValue( {}, {} )".format( repr(systemName), repr(valueName) ) )
+        fnPrint( DEBUGGING_THIS_MODULE, f"getOrganisationalSystemValue( {systemName!r}, {valueName!r} )" )
         assert systemName and isinstance( systemName, str )
         assert valueName and isinstance( valueName, str )
         thisSystem = self.getOrganisationalSystem( systemName, suppressErrors )
@@ -273,7 +272,7 @@ class BibleOrganisationalSystem( BibleBookOrderSystem, BibleVersificationSystem,
                 if 'derivedFrom' in self.__dataDict:
                     trySystemName = self.__dataDict['derivedFrom']
                     if isinstance( trySystemName, str ):
-                        dPrint( 'Quiet', DEBUGGING_THIS_MODULE, "trySystemName for 'derivedFrom' is a string: {!r}".format( trySystemName ) )
+                        dPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"trySystemName for 'derivedFrom' is a string: {trySystemName!r}" )
                     elif isinstance( trySystemName, list ):
                         #dPrint( 'Quiet', DEBUGGING_THIS_MODULE, "trySystemName for 'derivedFrom' is a list: {!r}".format( trySystemName ) )
                         trySystemName = trySystemName[0] # Take the first string from the list
@@ -305,18 +304,18 @@ class BibleOrganisationalSystem( BibleBookOrderSystem, BibleVersificationSystem,
         versificationSystemName = self.getOrganisationalSystemValue( 'versificationSystem' )
         punctuationSystemName = self.getOrganisationalSystemValue( 'punctuationSystem' )
         booksNamesSystemName = self.getOrganisationalSystemValue( 'booksNamesSystem' )
-        dPrint( 'Never', DEBUGGING_THIS_MODULE, "Got organisation bits: BOS={}, VS={}, PS={}, BNS={}".format( bookOrderSystemName, versificationSystemName, punctuationSystemName, booksNamesSystemName ) )
+        dPrint( 'Never', DEBUGGING_THIS_MODULE, f"Got organisation bits: BOS={bookOrderSystemName}, VS={versificationSystemName}, PS={punctuationSystemName}, BNS={booksNamesSystemName}" )
         if bookOrderSystemName and bookOrderSystemName!='None' and bookOrderSystemName!='Unknown':
-            vPrint( 'Info', DEBUGGING_THIS_MODULE, "Uses {!r} book order system".format( bookOrderSystemName ) )
+            vPrint( 'Info', DEBUGGING_THIS_MODULE, f"Uses {bookOrderSystemName!r} book order system" )
             BibleBookOrderSystem.__init__( self, bookOrderSystemName )
         if versificationSystemName and versificationSystemName!='None' and versificationSystemName!='Unknown':
-            vPrint( 'Info', DEBUGGING_THIS_MODULE, "Uses {!r} versification system".format( versificationSystemName ) )
+            vPrint( 'Info', DEBUGGING_THIS_MODULE, f"Uses {versificationSystemName!r} versification system" )
             BibleVersificationSystem.__init__( self, versificationSystemName )
         if punctuationSystemName and punctuationSystemName!='None' and punctuationSystemName!='Unknown':
-            vPrint( 'Info', DEBUGGING_THIS_MODULE, "Uses {!r} punctuation system".format( punctuationSystemName ) )
+            vPrint( 'Info', DEBUGGING_THIS_MODULE, f"Uses {punctuationSystemName!r} punctuation system" )
             BiblePunctuationSystem.__init__( self, punctuationSystemName )
         if booksNamesSystemName and booksNamesSystemName!='None' and booksNamesSystemName!='Unknown':
-            vPrint( 'Info', DEBUGGING_THIS_MODULE, "Uses {!r} books name system".format( booksNamesSystemName ) )
+            vPrint( 'Info', DEBUGGING_THIS_MODULE, f"Uses {booksNamesSystemName!r} books name system" )
             BibleBooksNamesSystem.__init__( self, booksNamesSystemName, getOrganisationalSystemValue( 'includesBooks' ) ) # Does one extra step To create the input abbreviations
 
         # Do some cross-checking
@@ -336,12 +335,12 @@ class BibleOrganisationalSystem( BibleBookOrderSystem, BibleVersificationSystem,
         @rtype: string
         """
         result = "BibleOrganisationalSystem object"
-        if self.__systemName is not None: result += ('\n' if result else '') + "  {} Bible organisational system".format( self.__systemName )
+        if self.__systemName is not None: result += ('\n' if result else '') + f"  {self.__systemName} Bible organisational system"
         if self.__dataDict is not None:
             result += ('\n' if result else '') + "  Type = {}".format( self.__dataDict["type"] )
             result += ('\n' if result else '') + "  Name(s) = {}".format( self.__dataDict["name"] )
-            result += ('\n' if result else '') + "  Number of entry lines = {}".format( len(self.__dataDict) )
-            if BibleOrgSysGlobals.verbosityLevel > 3: result += ('\n' if result else '') + "  Entries are: {}".format( self.__dataDict )
+            result += ('\n' if result else '') + f"  Number of entry lines = {len(self.__dataDict)}"
+            if BibleOrgSysGlobals.verbosityLevel > 3: result += ('\n' if result else '') + f"  Entries are: {self.__dataDict}"
         return result
     # end of BibleOrganisationalSystem.__str__
 
@@ -380,7 +379,7 @@ class BibleOrganisationalSystem( BibleBookOrderSystem, BibleVersificationSystem,
             if 'usesText' in self.__dataDict:
                 for trySystemName in self.__dataDict['usesText']:
                     if isinstance( trySystemName, str ):
-                        dPrint( 'Quiet', DEBUGGING_THIS_MODULE, "trySystemName for 'usesText' is a string: {!r}".format( trySystemName ) )
+                        dPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"trySystemName for 'usesText' is a string: {trySystemName!r}" )
                     elif isinstance( trySystemName, list ):
                         #dPrint( 'Quiet', DEBUGGING_THIS_MODULE, "trySystemName for 'usesText' is a list: {!r}".format( trySystemName ) )
                         trySystemName = trySystemName[0] # Take the first string from the list
@@ -390,7 +389,7 @@ class BibleOrganisationalSystem( BibleBookOrderSystem, BibleVersificationSystem,
             if 'derivedFrom' in self.__dataDict:
                 trySystemName = self.__dataDict['derivedFrom']
                 if isinstance( trySystemName, str ):
-                    dPrint( 'Quiet', DEBUGGING_THIS_MODULE, "trySystemName for 'derivedFrom' is a string: {!r}".format( trySystemName ) )
+                    dPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"trySystemName for 'derivedFrom' is a string: {trySystemName!r}" )
                 elif isinstance( trySystemName, list ):
                     #dPrint( 'Quiet', DEBUGGING_THIS_MODULE, "trySystemName for 'derivedFrom' is a list: {!r}".format( trySystemName ) )
                     trySystemName = trySystemName[0] # Take the first string from the list
@@ -491,7 +490,7 @@ class BibleOrganisationalSystem( BibleBookOrderSystem, BibleVersificationSystem,
                 try: bookVersesList = BibleVersificationSystem.getNumVersesList( self, altBBB ); break
                 except KeyError: continue # BBB doesn't exist in this BOS -- try an alternative
             if bookVersesList is not None:
-                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Changed {} to {} in {!r} versification scheme".format( BBB, altBBB, BibleVersificationSystem.getVersificationSystemName( self ) ) )
+                vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"Changed {BBB} to {altBBB} in {BibleVersificationSystem.getVersificationSystemName( self )!r} versification scheme" )
         return bookVersesList
     # end of BibleOrganisationalSystem.getNumVersesList
 
@@ -501,7 +500,7 @@ class BibleOrganisationalSystem( BibleBookOrderSystem, BibleVersificationSystem,
         Returns True/False indicating if the given reference is valid in this system.
         Extended flag allows chapter and verse numbers of zero.
         """
-        fnPrint( DEBUGGING_THIS_MODULE, "isValidBCVRef( {}, {}, {} )".format( referenceTuple, referenceString, extended ) )
+        fnPrint( DEBUGGING_THIS_MODULE, f"isValidBCVRef( {referenceTuple}, {referenceString}, {extended} )" )
         if DEBUGGING_THIS_MODULE or BibleOrgSysGlobals.debugFlag or BibleOrgSysGlobals.strictCheckingFlag:
             assert isinstance( referenceTuple, str ) or isinstance( referenceTuple, SimpleVerseKey )
         if isinstance( referenceTuple, SimpleVerseKey ): referenceTuple = referenceTuple.getBCVS()
@@ -510,7 +509,7 @@ class BibleOrganisationalSystem( BibleBookOrderSystem, BibleVersificationSystem,
         if BBB is None or not BBB: return False
         assert len(BBB) == 3
         if C and not C.isdigit() and C!='-1': # Should be no suffix on C (although it can be blank if the reference is for a whole book)
-            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "BibleOrganisationalSystem.isValidBCVRef( {}, {}, {} ) expected C to be digits".format( referenceTuple, referenceString, extended ) )
+            vPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"BibleOrganisationalSystem.isValidBCVRef( {referenceTuple}, {referenceString}, {extended} ) expected C to be digits" )
         assert not V or V.isdigit() # Should be no suffix on V (although it can be blank if the reference is for a whole chapter)
         assert not S or len(S)==1 and S.isalpha() # Suffix should be only one lower-case letter if anything
         if BBB and BibleBookOrderSystem.containsBook( self, BBB ):
@@ -589,13 +588,13 @@ def briefDemo() -> None:
     if 1: # Demo a BibleOrganisationalSystem object -- this is the one most likely to be wanted by a user
         vPrint( 'Normal', DEBUGGING_THIS_MODULE, "\nTesting varying Bible organisational systems…" )
         for testString in ( 'NIV', 'KJV-1611_edition', 'KJV-1638', ):
-            vPrint( 'Normal', DEBUGGING_THIS_MODULE, "\nTrying: {!r}".format( testString ) )
+            vPrint( 'Normal', DEBUGGING_THIS_MODULE, f"\nTrying: {testString!r}" )
             bos = BibleOrganisationalSystem( testString )
             vPrint( 'Normal', DEBUGGING_THIS_MODULE, 'bos', bos ) # Just print a summary
             vPrint( 'Normal', DEBUGGING_THIS_MODULE, "First book", bos.getFirstBookCode() )
             #dPrint( 'Normal', DEBUGGING_THIS_MODULE, "Book order list ({} entries) is {}".format( len(bos.getBookOrderList()), bos.getBookOrderList() ) )
             #dPrint( 'Normal', DEBUGGING_THIS_MODULE, "Book list ({} entries) is {}".format( len(bos.getBookList()), bos.getBookList() ) )
-            vPrint( 'Normal', DEBUGGING_THIS_MODULE, "This type is {}. More basic types are: {}".format(bos.getOrganisationalSystemType(),bos.getMoreBasicTypes()) )
+            vPrint( 'Normal', DEBUGGING_THIS_MODULE, f"This type is {bos.getOrganisationalSystemType()}. More basic types are: {bos.getMoreBasicTypes()}" )
             #for test in ('GEN','Gen','MAT','Mat','Mt1','JUD','Jud','JDE', 'TOB', ):
             #    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Contains {!r}: {}".format(test, bos.containsBook(test) ) )
             #for test in ('GEN','Gen','MAT','Mat','Mt1','JUD','Jud','Jde', 'Ma1', ):
@@ -627,13 +626,13 @@ def fullDemo() -> None:
     if 1: # Demo a BibleOrganisationalSystem object -- this is the one most likely to be wanted by a user
         vPrint( 'Normal', DEBUGGING_THIS_MODULE, "\nTesting varying Bible organisational systems…" )
         for testString in ( 'NIV', 'KJV-1611_edition', 'KJV-1638', ):
-            vPrint( 'Normal', DEBUGGING_THIS_MODULE, "\nTrying: {!r}".format( testString ) )
+            vPrint( 'Normal', DEBUGGING_THIS_MODULE, f"\nTrying: {testString!r}" )
             bos = BibleOrganisationalSystem( testString )
             vPrint( 'Normal', DEBUGGING_THIS_MODULE, 'bos', bos ) # Just print a summary
             vPrint( 'Normal', DEBUGGING_THIS_MODULE, "First book", bos.getFirstBookCode() )
             #dPrint( 'Normal', DEBUGGING_THIS_MODULE, "Book order list ({} entries) is {}".format( len(bos.getBookOrderList()), bos.getBookOrderList() ) )
             #dPrint( 'Normal', DEBUGGING_THIS_MODULE, "Book list ({} entries) is {}".format( len(bos.getBookList()), bos.getBookList() ) )
-            vPrint( 'Normal', DEBUGGING_THIS_MODULE, "This type is {}. More basic types are: {}".format(bos.getOrganisationalSystemType(),bos.getMoreBasicTypes()) )
+            vPrint( 'Normal', DEBUGGING_THIS_MODULE, f"This type is {bos.getOrganisationalSystemType()}. More basic types are: {bos.getMoreBasicTypes()}" )
             #for test in ('GEN','Gen','MAT','Mat','Mt1','JUD','Jud','JDE', 'TOB', ):
             #    vPrint( 'Quiet', DEBUGGING_THIS_MODULE, "Contains {!r}: {}".format(test, bos.containsBook(test) ) )
             #for test in ('GEN','Gen','MAT','Mat','Mt1','JUD','Jud','Jde', 'Ma1', ):
