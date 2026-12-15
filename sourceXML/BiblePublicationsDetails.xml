@@ -2,23 +2,30 @@
 
 <!--
 This file gives a table of available Bible publications including
-    A unique English publication publicationName (as a comment only)
+    A unique English publication name (as a comment only)
         (This table should be language agnostic although English is used as a meta-language.)
     A unique reference abbreviation
     The type:   original    e.g., Hebrew/Greek scriptures
                 translation e.g., 1611 King James Bible (KJB)
                 revision    e.g., 1769 King James Bible
                 edition     e.g., NIV Women’s Study Bible (An edition uses a translation)
-    The definitive names with the language specified as an ISO 639-3 code in an attribute.
-    A versificationSystem publicationName field which directs to that versification system.
-    A punctuationSystem publicationName field which directs to the punctuation system.
-        None and Unknown are also valid entries for the system publicationName fields.
+    The definitive names with the language specified as a BCP 47 language tag in an attribute.
+    A versificationSystem name field which directs to that versification system.
+    A punctuationSystem name field which directs to the punctuation system.
+        None and Unknown are also valid entries for the system name fields.
 
 The historical data encoded in this document is approximate only.
 It’s impossible to accurately list all of the adjustments and revisions of texts that were made,
 especially since the text of some early versions is no longer available.
 
-Language codes use IETF BCP47 language tags: https://en.wikipedia.org/wiki/IETF_language_tag.
+Language codes use IETF BCP 47 language tags: https://en.wikipedia.org/wiki/IETF_language_tag,
+    i.e., the shortest ISO 639 code, e.g., 'en' but 'grc'.
+    If a language is written in more than one script, add the ISO 15924 script code to
+        specify the writing system, e.g., 'sr-Cyrl' or 'sr-Latn'.
+        (Leave it off if there's only one usual script, e.g., 'en' not 'en-Latn'.)
+
+The fictional 'GENERIC' entries are no longer in this file because they're not real publications.
+    They're now only in the BibleOrgSys BibleOrganisationalSystems.xml file.
 
 The data is preceded by a header of the same format as an OSIS header.
 
@@ -35,7 +42,7 @@ See the supplied README.md for more details.
             <!ELEMENT revisionDesc (date,p+)>
                 <!ELEMENT date (#PCDATA)>
                 <!ELEMENT p (#PCDATA)>
-            <!ELEMENT work (version,date,title,contributor+,identifier*,rights)>
+            <!ELEMENT work (version,date,title,contributor+,rights,identifier*)>
                 <!ELEMENT version (#PCDATA)>
                 <!ELEMENT title (#PCDATA)>
                 <!ELEMENT contributor (#PCDATA)>
@@ -43,29 +50,43 @@ See the supplied README.md for more details.
                 <!ELEMENT identifier (#PCDATA)>
                     <!ATTLIST identifier type (URL) #REQUIRED>
                 <!ELEMENT rights (#PCDATA)>
-        <!ELEMENT BiblePublication (referenceAbbreviation,languageCode,publicationName+,derivedFrom*,translator*,completionDate*,publicationDate*,
-                        versificationSystem*,punctuationSystem*,bookOrderSystem*,booksNamesSystem*,usesText*,webLink*)>
-            <!ATTLIST BiblePublication type CDATA #REQUIRED>
+        <!ELEMENT BiblePublication (referenceAbbreviation|alternativeAbbreviations|recommendedAlternativeAbbreviation|languageCode|publicationName
+                        |publisherName|publisherLink|translator|derivedFrom|usesText
+                        |completionDate|publicationDate|copyright|licence|versificationSystem
+                        |punctuationSystem|bookOrderSystem|booksNamesSystem|includesBooks|webLink
+                        |comment)*>
+            <!ATTLIST BiblePublication type (original|translation|revision|edition) #REQUIRED>
             <!ELEMENT referenceAbbreviation (#PCDATA)>
+            <!ELEMENT alternativeAbbreviations (#PCDATA)>
+            <!ELEMENT recommendedAlternativeAbbreviation (#PCDATA)>
             <!ELEMENT languageCode (#PCDATA)>
             <!ELEMENT publicationName (#PCDATA)>
+                <!ATTLIST publicationName lang CDATA #IMPLIED>
+            <!ELEMENT publisherName (#PCDATA)>
+                <!ATTLIST publisherName lang CDATA #IMPLIED>
+            <!ELEMENT publisherLink (#PCDATA)>
             <!ELEMENT translator (#PCDATA)>
             <!ELEMENT derivedFrom (#PCDATA)>
+            <!ELEMENT usesText (#PCDATA)>
+            <!ELEMENT completionDate (#PCDATA)>
             <!ELEMENT publicationDate (#PCDATA)>
+            <!ELEMENT copyright (#PCDATA)>
+            <!ELEMENT licence (#PCDATA)>
             <!ELEMENT versificationSystem (#PCDATA)>
             <!ELEMENT punctuationSystem (#PCDATA)>
             <!ELEMENT bookOrderSystem (#PCDATA)>
             <!ELEMENT booksNamesSystem (#PCDATA)>
-            <!ELEMENT usesText (#PCDATA)>
+            <!ELEMENT includesBooks (#PCDATA)>
             <!ELEMENT webLink (#PCDATA)>
+            <!ELEMENT comment (#PCDATA)>
 ]>
 
 <BiblePublications>
 
   <header>
     <work>
-      <version>0.29</version>
-      <date>2022-08-17</date>
+      <version>0.30</version>
+      <date>2026-12-16</date>
       <title>Bible publications list</title>
       <contributor role="com">Robert Hunt</contributor>
       <rights>Public Domain</rights>
@@ -106,7 +127,7 @@ See the supplied README.md for more details.
   <BiblePublication type="original">
     <referenceAbbreviation>BHS</referenceAbbreviation>
     <languageCode>hbo</languageCode>
-    <publicationName lang="lat">Biblia Hebraica Stuttgartensia</publicationName>
+    <publicationName lang="la">Biblia Hebraica Stuttgartensia</publicationName>
     <versificationSystem>Hebrew</versificationSystem>
     <punctuationSystem>None</punctuationSystem>
     <bookOrderSystem>Hebrew</bookOrderSystem>
@@ -455,7 +476,7 @@ See the supplied README.md for more details.
   <BiblePublication type="translation">
     <referenceAbbreviation>RVA</referenceAbbreviation>
     <publicationName lang="en">Reina-Valera Antigua</publicationName>
-    <languageCode>sp</languageCode>
+    <languageCode>es</languageCode>
   </BiblePublication>
 
   <BiblePublication type="translation">
@@ -489,8 +510,8 @@ See the supplied README.md for more details.
   <BiblePublication type="original">
     <referenceAbbreviation>UGNT</referenceAbbreviation>
     <publicationName lang="en">unfoldingWord® Greek New Testament</publicationName>
-    <languageCode>x-grk-koine</languageCode>
-    <derivedFrom>BHP</derivedFrom>
+    <languageCode>grc</languageCode>
+    <derivedFrom>BHP-GNT</derivedFrom>
     <publisherName>unfoldingWord®</publisherName>
     <licence>Creative Commons Attribution-ShareAlike 4.0 International License</licence>
     <webLink>https://git.door43.org/unfoldingWord/en_ugnt</webLink>
@@ -544,7 +565,7 @@ See the supplied README.md for more details.
     <publisherName>eBible.org</publisherName>
     <licence>Public Domain</licence>
     <webLink>https://worldenglish.bible/</webLink>
-    <publisherLink>https://ebible.org/</publisherLink>
+    <publisherLink>https://eBible.org/</publisherLink>
   </BiblePublication>
 
   <BiblePublication type="translation">
@@ -554,7 +575,7 @@ See the supplied README.md for more details.
     <publisherName>eBible.org</publisherName>
     <licence>Public Domain</licence>
     <webLink>https://worldenglish.bible/</webLink>
-    <publisherLink>https://ebible.org/</publisherLink>
+    <publisherLink>https://eBible.org/</publisherLink>
   </BiblePublication>
 
   <BiblePublication type="translation">
@@ -582,10 +603,10 @@ See the supplied README.md for more details.
 
   <BiblePublication type="translation">
     <referenceAbbreviation>VUL</referenceAbbreviation>
-    <languageCode>lat</languageCode>
+    <languageCode>la</languageCode>
     <publicationName lang="en">Vulgate</publicationName>
-    <publicationName lang="lat">Versio Vulgata</publicationName>
-    <publicationName lang="lat">Biblia Sacra Vulgata</publicationName>
+    <publicationName lang="la">Versio Vulgata</publicationName>
+    <publicationName lang="la">Biblia Sacra Vulgata</publicationName>
     <translator>Jerome</translator>
     <translator>others</translator>
     <comment>Commissioned by Pope Damasus in 382</comment>
@@ -606,7 +627,7 @@ See the supplied README.md for more details.
 
   <BiblePublication type="translation">
     <referenceAbbreviation>LG</referenceAbbreviation>
-    <languageCode>lat</languageCode>
+    <languageCode>la</languageCode>
     <publicationName lang="en">The Lindisfarne Gospels</publicationName>
     <translator>Bishop of Lindisfarne</translator>
     <publicationDate>715</publicationDate>
@@ -699,7 +720,7 @@ See the supplied README.md for more details.
 
   <BiblePublication type="translation">
     <referenceAbbreviation>MENTEL</referenceAbbreviation>
-    <languageCode>deu</languageCode>
+    <languageCode>de</languageCode>
     <publicationName lang="en">Mentel Bible</publicationName>
     <translator>Johannes_Mentelin</translator>
     <publicationDate>1466</publicationDate>
@@ -714,7 +735,7 @@ See the supplied README.md for more details.
 
   <BiblePublication type="translation">
     <referenceAbbreviation>EL-1</referenceAbbreviation>
-    <languageCode>lat</languageCode>
+    <languageCode>la</languageCode>
     <publicationName lang="en">Erasmus’ Latin New Testament -- 1st edition</publicationName>
     <translator>Desiderius Erasmus</translator>
     <derivedFrom>VUL</derivedFrom>
@@ -789,7 +810,7 @@ See the supplied README.md for more details.
 
   <BiblePublication type="translation">
     <referenceAbbreviation>LUT</referenceAbbreviation>
-    <languageCode>deu</languageCode>
+    <languageCode>de</languageCode>
     <publicationName lang="en">Luther Bible</publicationName>
     <translator>Martin Luther</translator>
     <derivedFrom>NTG</derivedFrom>
@@ -930,7 +951,7 @@ See the supplied README.md for more details.
     <publicationName lang="en">Matthew’s Bible</publicationName>
     <comment>Known as "The Wife beater’s Bible"</comment>
     <translator>John Rogers</translator>
-    <comment>Pen publicationName Thomas Matthew</comment>
+    <comment>Pen name Thomas Matthew</comment>
     <derivedFrom>CB</derivedFrom>
     <derivedFrom>TYN</derivedFrom>
     <publicationDate>1537</publicationDate>
@@ -1182,6 +1203,7 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BB</referenceAbbreviation>
     <languageCode>en</languageCode>
     <publicationName lang="en">The Bishops’ Bible</publicationName>
+    <alternativeAbbreviations>BishB</alternativeAbbreviations>
     <translator>Nine bishops</translator>
     <derivedFrom>GrtB</derivedFrom>
     <derivedFrom>GenB</derivedFrom>
@@ -1247,9 +1269,10 @@ See the supplied README.md for more details.
     <publicationName lang="en">King James Bible</publicationName>
     <publicationName lang="en">King James Version</publicationName>
     <publicationName lang="en">Authorized Version</publicationName>
+    <alternativeAbbreviations>KJV-1611</alternativeAbbreviations>
     <derivedFrom>BNTG-9</derivedFrom>
     <derivedFrom>TYN</derivedFrom>
-    <derivedFrom>BishB</derivedFrom>
+    <derivedFrom>BB</derivedFrom>
     <derivedFrom>KJB</derivedFrom>
     <publicationDate>1611</publicationDate>
     <versificationSystem>KJB</versificationSystem>
@@ -1267,6 +1290,7 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible -- 1st revision</publicationName>
     <publicationName lang="en">Authorized Version -- 1st revision</publicationName>
+    <alternativeAbbreviations>KJV-1629</alternativeAbbreviations>
     <derivedFrom>KJB-1611</derivedFrom>
     <publicationDate>1629</publicationDate>
     <versificationSystem>KJB</versificationSystem>
@@ -1283,6 +1307,7 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible -- 2nd revision</publicationName>
     <publicationName lang="en">Authorized Version -- 2nd revision</publicationName>
+    <alternativeAbbreviations>KJV-1638</alternativeAbbreviations>
     <derivedFrom>KJB-1629</derivedFrom>
     <publicationDate>1638</publicationDate>
     <versificationSystem>KJB</versificationSystem>
@@ -1376,6 +1401,7 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible -- 3rd revision</publicationName>
     <publicationName lang="en">Authorized Version -- 3rd revision</publicationName>
+    <alternativeAbbreviations>KJV-1762</alternativeAbbreviations>
     <derivedFrom>KJB-1638</derivedFrom>
     <publicationDate>1762</publicationDate>
     <versificationSystem>KJB</versificationSystem>
@@ -1419,6 +1445,7 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible -- 4th revision</publicationName>
     <publicationName lang="en">Authorized Version -- 4th revision</publicationName>
+    <alternativeAbbreviations>KJV-1769</alternativeAbbreviations>
     <derivedFrom>KJB-1762</derivedFrom>
     <comment>Nearly 100,000 changes from 1611 version including spelling and punctuation changes</comment>
     <publicationDate>1769</publicationDate>
@@ -1732,7 +1759,7 @@ See the supplied README.md for more details.
     <publicationName lang="en">The New Testament in the Language of Today: An American Translation</publicationName>
     <translator>William F. Beck (1904–1966)</translator>
     <publicationDate>1963</publicationDate>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -1750,7 +1777,7 @@ See the supplied README.md for more details.
     <comment>NT mostly followed 26th edition of Eberhard Nestle’s NOVUM TESTAMENTUM GRAECE.</comment>
     <publicationDate>1963</publicationDate>
     <copyright>(C) the Lockman Foundation, 1960, 1962, 1963</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -1767,7 +1794,7 @@ See the supplied README.md for more details.
     <publicationDate>1966</publicationDate>
     <publisherName>Bible Societies, HarperCollins</publisherName>
     <copyright>© American Bible Society 1966</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -1783,7 +1810,7 @@ See the supplied README.md for more details.
     <comment>A completely new work -- not based on previous translations</comment>
     <comment>Conceived in 1946 in Scotland; primarily done by British scholars</comment>
     <publicationDate>1970</publicationDate>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -1839,7 +1866,7 @@ See the supplied README.md for more details.
     <comment>OT used the latest edition of Rudolf Kittel’s BIBLIA HEBRAICA together with the most recent light from lexicography, cognate languages, and the Dead Sea Scrolls.</comment>
     <publicationDate>1971</publicationDate>
     <copyright>(C) the Lockman Foundation, 1960, 1962, 1963, 1968, 1971</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -1872,7 +1899,7 @@ See the supplied README.md for more details.
     <publisherName>Tyndale House Publishers</publisherName>
     <publicationDate>1971</publicationDate>
     <copyright>Copyright 1971 Tyndale House Publishers</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -1888,7 +1915,7 @@ See the supplied README.md for more details.
     <publicationName lang="en">New International Version Bible New Testament</publicationName>
     <comment>A completely new work -- not based on previous translations</comment>
     <publicationDate>1973</publicationDate>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -1904,7 +1931,7 @@ See the supplied README.md for more details.
     <publicationDate>1976</publicationDate>
     <publisherName>Bible Societies, HarperCollins</publisherName>
     <copyright>© American Bible Society 1966, 1971, 1976</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -1921,7 +1948,7 @@ See the supplied README.md for more details.
     <publisherName>Biblica, Inc.</publisherName>
     <publicationDate>1978</publicationDate>
     <comment>Outsold the KJB by 1995; #1 best-selling book of all time</comment>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -1933,7 +1960,9 @@ See the supplied README.md for more details.
   <BiblePublication type="translation">
     <referenceAbbreviation>NKJB-NT</referenceAbbreviation>
     <languageCode>en</languageCode>
-    <publicationName lang="en">Mew King James Bible New Testament</publicationName>
+    <publicationName lang="en">New King James Bible New Testament</publicationName>
+    <publicationName lang="en">New King James Version New Testament</publicationName>
+    <alternativeAbbreviations>NKJV-NT</alternativeAbbreviations>
     <derivedFrom>KJB</derivedFrom>
     <comment>Based on "Textus Receptus"</comment>
     <publicationDate>1979</publicationDate>
@@ -1949,7 +1978,9 @@ See the supplied README.md for more details.
   <BiblePublication type="translation">
     <referenceAbbreviation>NKJB</referenceAbbreviation>
     <languageCode>en</languageCode>
-    <publicationName lang="en">Mew King James Bible</publicationName>
+    <publicationName lang="en">New King James Bible</publicationName>
+    <publicationName lang="en">New King James Version</publicationName>
+    <alternativeAbbreviations>NKJV</alternativeAbbreviations>
     <derivedFrom>KJB</derivedFrom>
     <comment>Based on "Textus Receptus"</comment>
     <publicationDate>1983</publicationDate>
@@ -1971,7 +2002,7 @@ See the supplied README.md for more details.
     <comment>Gender inclusive</comment>
     <publicationDate>1989</publicationDate>
     <copyright>© 1989 by the Division of Christian Education of the National Council of the Churches of Christ in the USA</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -1987,7 +2018,7 @@ See the supplied README.md for more details.
     <derivedFrom>NRSV</derivedFrom>
     <publicationDate>2021</publicationDate>
     <copyright>© 2021 National Council of the Churches of Christ in the United States of America</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2005,7 +2036,7 @@ See the supplied README.md for more details.
     <derivedFrom>NEB</derivedFrom>
     <publicationDate>1989</publicationDate>
     <copyright>© Oxford University Press and Cambridge University Press 1989</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2021,7 +2052,7 @@ See the supplied README.md for more details.
     <translator>David H. Stern</translator>
     <publicationDate>1989</publicationDate>
     <publisherName>Jewish New Testament Publications</publisherName>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2036,7 +2067,7 @@ See the supplied README.md for more details.
     <translator>Barclay Newman</translator>
     <publicationDate>1991</publicationDate>
     <copyright>© American Bible Society 1991</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2053,7 +2084,7 @@ See the supplied README.md for more details.
     <derivedFrom>NTG</derivedFrom>
     <publicationDate>1993</publicationDate>
     <copyright>Copyright 1993 Eugene H. Peterson</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2069,7 +2100,7 @@ See the supplied README.md for more details.
     <derivedFrom>KJB</derivedFrom>
     <publicationDate>1994</publicationDate>
     <copyright>Copyright © 1994 by Deuel Enterprises, Inc., Gary, SD 57237. All rights reserved.</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2085,7 +2116,7 @@ See the supplied README.md for more details.
     <publicationName lang="en">New International Readers Version Bible New Testament</publicationName>
     <publicationDate>1994</publicationDate>
     <publisherName>International Bible Society</publisherName>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2100,7 +2131,7 @@ See the supplied README.md for more details.
     <translator>Barclay Newman</translator>
     <publicationDate>1995</publicationDate>
     <copyright>© American Bible Society 1991, 1992, 1995; Anglicizations © British and Foreign Bible Society 1996</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2117,7 +2148,7 @@ See the supplied README.md for more details.
     <publicationDate>1995</publicationDate>
     <publisherName>Baker Publishing Group</publisherName>
     <copyright>Copyright 1995 by God’s Word to the Nations</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2151,7 +2182,7 @@ See the supplied README.md for more details.
     <comment>OT used the latest edition of Rudolf Kittel’s BIBLIA HEBRAICA together with the most recent light from lexicography, cognate languages, and the Dead Sea Scrolls.</comment>
     <publicationDate>1995</publicationDate>
     <copyright>(C) the Lockman Foundation, 1960, 1962, 1963, 1968, 1971, 1995</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2167,7 +2198,7 @@ See the supplied README.md for more details.
     <publicationName lang="en">New International Readers Version Bible Old Testament</publicationName>
     <publicationDate>1995</publicationDate>
     <publisherName>International Bible Society</publisherName>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2181,7 +2212,7 @@ See the supplied README.md for more details.
     <publicationName lang="en">New International Readers Version Bible</publicationName>
     <publicationDate>1996</publicationDate>
     <publisherName>International Bible Society</publisherName>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2196,7 +2227,7 @@ See the supplied README.md for more details.
     <publicationName lang="en">New International Version Inclusive Language Bible</publicationName>
     <publicationDate>1996</publicationDate>
     <publisherName>Hodder and Stoughton</publisherName>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2212,7 +2243,7 @@ See the supplied README.md for more details.
     <derivedFrom>TLB</derivedFrom>
     <publicationDate>1996</publicationDate>
     <copyright>Copyright (C) 1996 by Tyndale House Foundation</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2229,7 +2260,7 @@ See the supplied README.md for more details.
     <translator>David H. Stern</translator>
     <publicationDate>1998</publicationDate>
     <publisherName>Jewish New Testament Publications</publisherName>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2244,7 +2275,7 @@ See the supplied README.md for more details.
     <publicationName lang="en">Holman Christian Standard Bible New Testament</publicationName>
     <comment>Sponsored by Southern Baptist Convention</comment>
     <publicationDate>1999</publicationDate>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2258,7 +2289,7 @@ See the supplied README.md for more details.
     <publicationName lang="en">Modern King James Version</publicationName>
     <derivedFrom>KJB</derivedFrom>
     <publicationDate>1999</publicationDate>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2313,12 +2344,12 @@ See the supplied README.md for more details.
     <publicationDate>2000</publicationDate>
     <publisherName>Rainbow Missions</publisherName>
     <copyright>Public Domain</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
     <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-    <webLink>https://www.ebible.org/</webLink>
+    <webLink>https://eBible.org/</webLink>
     <webLink>https://en.wikipedia.org/wiki/World_English_Bible</webLink>
   </BiblePublication>
 
@@ -2339,7 +2370,7 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">Holy Scriptures in English</publicationName>
     <publicationDate>2001</publicationDate>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2353,7 +2384,7 @@ See the supplied README.md for more details.
     <publisherName>Crossway Bibles</publisherName>
     <publicationDate>2001</publicationDate>
     <copyright>Copyright © 2001 by Crossway Bibles, a ministry of the Good News Publishers of Wheaton, IL.</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2369,7 +2400,7 @@ See the supplied README.md for more details.
     <publicationDate>2002</publicationDate>
     <publisherName>Zondervan</publisherName>
     <copyright>Copyright 2002 International Bible Society</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2386,7 +2417,7 @@ See the supplied README.md for more details.
     <derivedFrom>NTG</derivedFrom>
     <publicationDate>2002</publicationDate>
     <copyright>Copyright 2002 Eugene H. Peterson</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2415,7 +2446,7 @@ See the supplied README.md for more details.
     <comment>Sponsored by Southern Baptist Convention</comment>
     <publicationDate>2004</publicationDate>
     <copyright>Copyright 2004 Holman Bible Publishers</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2431,7 +2462,7 @@ See the supplied README.md for more details.
     <derivedFrom>NLT</derivedFrom>
     <publicationDate>2004</publicationDate>
     <copyright>Copyright (C) 1996, 2004 by Tyndale House Foundation</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2465,7 +2496,7 @@ See the supplied README.md for more details.
     <publicationDate>2005</publicationDate>
     <comment>Available for free download</comment>
     <comment>Extensive translators’ notes also available</comment>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2482,7 +2513,7 @@ See the supplied README.md for more details.
     <derivedFrom>NLTse</derivedFrom>
     <publicationDate>2007</publicationDate>
     <copyright>Copyright (C) 1996, 2004, 2007 by Tyndale House Foundation</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2500,7 +2531,7 @@ See the supplied README.md for more details.
     <publisherName>Biblica, Inc.</publisherName>
     <publisherName>Zondervan</publisherName>
     <copyright>Copyright 2005 International Bible Society</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2529,7 +2560,7 @@ See the supplied README.md for more details.
     <derivedFrom>NIV</derivedFrom>
     <publicationDate>2011</publicationDate>
     <copyright>Copyright 1973, 1978, 1984, 2011 (Biblica)</copyright>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2602,6 +2633,7 @@ See the supplied README.md for more details.
     <referenceAbbreviation>MBT-2022</referenceAbbreviation>
     <languageCode>mbt</languageCode>
     <publicationName lang="en">Matigsalug</publicationName>
+    <alternativeAbbreviations>MBT</alternativeAbbreviations>
     <translator>Robert Hunt</translator>
     <translator>Jeffrey McGriff</translator>
     <translator>Rosalyn Lacubay</translator>
@@ -2623,7 +2655,7 @@ See the supplied README.md for more details.
     <publicationName lang="en">Open English Bible</publicationName>
     <translator>Russell Allen</translator>
     <derivedFrom>TCNT</derivedFrom>
-    <versificationSystem>???</versificationSystem>
+    <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
     <bookOrderSystem>EuropeanBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
@@ -2632,257 +2664,9 @@ See the supplied README.md for more details.
   </BiblePublication>
 
 
-  <!-- Generic (fictional) "translations" that can be used if we have no better information -->
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-KJB-66-EN</referenceAbbreviation>
-    <languageCode>en</languageCode>
-    <publicationName lang="en">Generic English Protestant</publicationName>
-    <versificationSystem>KJB</versificationSystem>
-    <punctuationSystem>English</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <booksNamesSystem>eng_traditional</booksNamesSystem>
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-KJB-66</referenceAbbreviation>
-    <languageCode>???</languageCode>
-    <publicationName lang="en">Generic Protestant</publicationName>
-    <versificationSystem>KJB</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-KJB-80-EN</referenceAbbreviation>
-    <languageCode>en</languageCode>
-    <publicationName lang="en">Generic English with Deuterocanon</publicationName>
-    <versificationSystem>KJB</versificationSystem>
-    <punctuationSystem>English</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <booksNamesSystem>eng_deuterocanon</booksNamesSystem>
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2 GES LES MAN
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-80-RU</referenceAbbreviation>
-    <languageCode>en</languageCode>
-    <publicationName lang="en">Generic Russian with Deuterocanon</publicationName>
-    <versificationSystem>KJB</versificationSystem>
-    <punctuationSystem>English</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <booksNamesSystem>rus_traditional</booksNamesSystem>
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2 GES LES MAN
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-KJB-80</referenceAbbreviation>
-    <languageCode>???</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>KJB</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2 GES LES MAN
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-RSV-80</referenceAbbreviation>
-    <languageCode>???</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>RSV52</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2 GES LES MAN
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-NRSV-80</referenceAbbreviation>
-    <languageCode>???</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>NRSV</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2 GES LES MAN
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-Original-80</referenceAbbreviation>
-    <languageCode>???</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>Original</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2 GES LES MAN
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-Leningrad-80</referenceAbbreviation>
-    <languageCode>???</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>Original</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>Leningradensis</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2 GES LES MAN
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-Vulgate-82</referenceAbbreviation>
-    <languageCode>lat</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>Vulgate1</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV MAN GES LES PS2 LAO</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-Synodal-80</referenceAbbreviation>
-    <languageCode>???</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>Synodal</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2 GES LES MAN
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-Catholic-80</referenceAbbreviation>
-    <languageCode>???</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>Catholic</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2 GES LES MAN
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-CatholicEsther16-80</referenceAbbreviation>
-    <languageCode>???</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>CatholicEsther16</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2 GES LES MAN
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-German-80</referenceAbbreviation>
-    <languageCode>deu</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>Luther</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>GEN EXO LEV NUM DEU JOS JDG RUT SA1 SA2 KI1 KI2 CH1 CH2 EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZE DAN HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT WIS SIR BAR LJE PAZ SUS BEL MA1 MA2 GES LES MAN
-                    MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-KJB-EN</referenceAbbreviation>
-    <languageCode>en</languageCode>
-    <publicationName lang="en">Generic English with Deuterocanon</publicationName>
-    <versificationSystem>KJB</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>ALL</bookOrderSystem>
-    <booksNamesSystem>eng_extensive</booksNamesSystem>
-    <includesBooks>PRF ACK INT FRT TOC
-                    MOS GEN EXO LEV NUM DEU JOS JDG RUT SAM SA1 SA2 KGS KI1 KI2 CHR CH1 CH2 EZR EZN NEH EST ESA ESC JOB
-                        PSA PB1 PB2 PB3 PB4 PB5 PSB PS2 PS3 PSS PRO ECC SNG ISA JER LAM EZE DAN DNG DNA DNC P12 HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT ESG WIS SIR BAR LJB LBA LB2 BA2 BA3 BA4 LJE PAZ SUS BEL MAC MA1 MA2 MA3 MA4 MA5 GES LES EZA EZ5 EZ6 MAN ODE PSO PJE WSI TTP JUB ENO EN2 REP CL1 CL2 SHE DID
-                    MAT MRK LUK JHN LKA ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV LAO
-                    COP CO3 EUT DOJ LBB MQ1 MQ2 MQ3 TAD LAE ASS TSO TJB MAI AEZ EZT EUP PEU VAM LAR ARI ABL ART CLM ELM HRE LPR EPL TEO RVE
-                    GHE GTR GMA GMC GTW GPH GTH GJU GBA AJA WJC
-                    GLS CNC TPC IXN IXP IXT BAK MAP XXA XXB XXC XXD XXE XXF XXG</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC-EN</referenceAbbreviation>
-    <languageCode>en</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>BibMaxRef</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>ALL</bookOrderSystem>
-    <booksNamesSystem>eng_extensive</booksNamesSystem>
-    <includesBooks>PRF ACK INT FRT TOC
-                    MOS GEN EXO LEV NUM DEU JOS JDG RUT SAM SA1 SA2 KGS KI1 KI2 CHR CH1 CH2 EZR EZN NEH EST ESA ESC JOB
-                        PSA PB1 PB2 PB3 PB4 PB5 PSB PS2 PS3 PSS PRO ECC SNG ISA JER LAM EZE DAN DNG DNA DNC P12 HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT ESG WIS SIR BAR LJB LBA LB2 BA2 BA3 BA4 LJE PAZ SUS BEL MAC MA1 MA2 MA3 MA4 MA5 GES LES EZA EZ5 EZ6 MAN ODE PSO PJE WSI TTP JUB ENO EN2 REP CL1 CL2 SHE DID
-                    MAT MRK LUK JHN LKA ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV LAO
-                    COP CO3 EUT DOJ LBB MQ1 MQ2 MQ3 TAD LAE ASS TSO TJB MAI AEZ EZT EUP PEU VAM LAR ARI ABL ART CLM ELM HRE LPR EPL TEO RVE
-                    GHE GTR GMA GMC GTW GPH GTH GJU GBA AJA WJC
-                    GLS CNC TPC IXN IXP IXT BAK MAP XXA XXB XXC XXD XXE XXF XXG</includesBooks>
-  </BiblePublication>
-
-  <BiblePublication type="translation">
-    <referenceAbbreviation>GENERIC</referenceAbbreviation>
-    <languageCode>???</languageCode>
-    <publicationName lang="en">Generic with Deuterocanon</publicationName>
-    <versificationSystem>BibMaxRef</versificationSystem>
-    <punctuationSystem>None</punctuationSystem>
-    <bookOrderSystem>ALL</bookOrderSystem>
-    <!--<booksNamesSystem>eng_traditional</booksNamesSystem>-->
-    <includesBooks>PRF ACK INT FRT TOC
-                    MOS GEN EXO LEV NUM DEU JOS JDG RUT SAM SA1 SA2 KGS KI1 KI2 CHR CH1 CH2 EZR EZN NEH EST ESA ESC JOB
-                        PSA PB1 PB2 PB3 PB4 PB5 PSB PS2 PS3 PSS PRO ECC SNG ISA JER LAM EZE DAN DNG DNA DNC P12 HOS JOL AMO OBA JNA MIC NAH HAB ZEP HAG ZEC MAL
-                    TOB JDT ESG WIS SIR BAR LJB LBA LB2 BA2 BA3 BA4 LJE PAZ SUS BEL MAC MA1 MA2 MA3 MA4 MA5 GES LES EZA EZ5 EZ6 MAN ODE PSO PJE WSI TTP JUB ENO EN2 REP CL1 CL2 SHE DID
-                    MAT MRK LUK JHN LKA ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV LAO
-                    COP CO3 EUT DOJ LBB MQ1 MQ2 MQ3 TAD LAE ASS TSO TJB MAI AEZ EZT EUP PEU VAM LAR ARI ABL ART CLM ELM HRE LPR EPL TEO RVE
-                    GHE GTR GMA GMC GTW GPH GTH GJU GBA AJA WJC
-                    GLS CNC TPC IXN IXP IXT BAK MAP XXA XXB XXC XXD XXE XXF XXG</includesBooks>
-  </BiblePublication>
-
-
-
-
-
-
 <!-- Bible editions that use one or more of the above translations and/or originals -->
 
   <!-- Gutenberg’s moveable type printing press invented around 1454 -->
-
-  <BiblePublication type="edition">
-    <referenceAbbreviation>ORIGINAL</referenceAbbreviation>
-    <languageCode>???</languageCode>
-    <publicationName lang="en">Original Hebrew and Greek</publicationName>
-    <usesText>HEB</usesText>
-    <usesText>NTG</usesText>
-  </BiblePublication>
 
   <BiblePublication type="edition">
     <referenceAbbreviation>TYN-2nd</referenceAbbreviation>
@@ -2917,6 +2701,7 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible</publicationName>
     <publicationName lang="en">Also known as "The Judas Bible"</publicationName>
+    <alternativeAbbreviations>KJV-1611a</alternativeAbbreviations>
     <comment>Famous error in Matthew 26:36</comment>
     <publicationDate>1611</publicationDate>
     <usesText>KJB-1611</usesText>
@@ -2927,6 +2712,7 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible</publicationName>
     <publicationName lang="en">Also known as "The Wicked Bible"</publicationName>
+    <alternativeAbbreviations>KJV-1631</alternativeAbbreviations>
     <comment>Exodus 20 Thou shalt (not) commit adultery</comment>
     <comment>Printer Robert Barker fined 300 pounds</comment>
     <publicationDate>1631</publicationDate>
@@ -2938,6 +2724,7 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible</publicationName>
     <publicationName lang="en">Also known as "The Unrighteous Bible"</publicationName>
+    <alternativeAbbreviations>KJV-1653</alternativeAbbreviations>
     <comment>1 Corinthians 6:9 The unrighteous shall (not) inherit the Kingdom of God</comment>
     <publicationDate>1653</publicationDate>
     <usesText>KJB-1611</usesText>
@@ -2947,6 +2734,7 @@ See the supplied README.md for more details.
     <referenceAbbreviation>KJB-1726</referenceAbbreviation>
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible</publicationName>
+    <alternativeAbbreviations>KJV-1726</alternativeAbbreviations>
     <comment>"Sin on more" in John 5:14</comment>
     <publicationDate>1726</publicationDate>
     <usesText>KJB-1611</usesText>
@@ -2957,6 +2745,7 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible</publicationName>
     <publicationName lang="en">Also known as "The Vinegar Bible"</publicationName>
+    <alternativeAbbreviations>KJV-1727</alternativeAbbreviations>
     <comment>Luke 20 title is "The Parable of the Vinegar"</comment>
     <publicationDate>1727</publicationDate>
     <usesText>KJB-1611</usesText>
@@ -2975,6 +2764,7 @@ See the supplied README.md for more details.
     <referenceAbbreviation>KJB-1792</referenceAbbreviation>
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible</publicationName>
+    <alternativeAbbreviations>KJV-1792</alternativeAbbreviations>
     <comment>Philip rather than Peter denied the Lord three times</comment>
     <publicationDate>1792</publicationDate>
     <usesText>KJB-1611</usesText>
@@ -2985,15 +2775,17 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible</publicationName>
     <publicationName lang="en">Also known as "The Murderers Bible"</publicationName>
+    <alternativeAbbreviations>KJV-1795</alternativeAbbreviations>
     <comment>Mark 7:27 Let the children first be killed (filled)</comment>
     <publicationDate>1795</publicationDate>
-    <usesText>KJB-1795</usesText>
+    <usesText>KJB-1611</usesText>
   </BiblePublication>
 
   <BiblePublication type="edition">
     <referenceAbbreviation>KJB-1807</referenceAbbreviation>
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible Oxford Edition</publicationName>
+    <alternativeAbbreviations>KJV-1807</alternativeAbbreviations>
     <comment>Hebrews 9:14 Purge your conscience from good (dead) works</comment>
     <publicationDate>1807</publicationDate>
     <usesText>KJB-1769</usesText>
@@ -3011,6 +2803,7 @@ See the supplied README.md for more details.
     <referenceAbbreviation>KJB-1964</referenceAbbreviation>
     <languageCode>en</languageCode>
     <publicationName lang="en">King James Bible</publicationName>
+    <alternativeAbbreviations>KJV-1964</alternativeAbbreviations>
     <comment>1 Timothy 2:9 Women are to adorn themselves in modern (modest) apparel</comment>
     <publicationDate>1964</publicationDate>
     <usesText>KJB-1769</usesText>

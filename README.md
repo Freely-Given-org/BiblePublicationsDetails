@@ -6,6 +6,11 @@ This is part of the *Bible Organisational System* (BibleOrgSys or BOS) software 
 that has been renamed and separated out as a separate library.
 (Formerly this dataset was called *Bible Organisational Systems*.)
 
+This repository is the master copy of this data.
+BibleOrgSys includes a copy of [derivedFiles/BiblePublicationsDetails_Tables.json](derivedFiles/BiblePublicationsDetails_Tables.json),
+so please make any additions or corrections here, not there.
+(The fictional `GENERIC` systems aren’t real publications, so they’re only in BibleOrgSys.)
+
 Also includes short Bible version codes, e.g., KJB for King James Bible
 or NIV for New International Version.
 However there’s also different translations, revisions, and editions
@@ -34,3 +39,14 @@ This data was originally hosted [here](https://Freely-Given.org/BibleReference/B
 - To avoid clashes when a publisher is looking for new abbreviation (remembering that Bibles are published in many languages), some versions will need to make adjustments -- first in, first served, e.g., if SRV is "Seminary Revised Version" then "Swahili Revised Version" might need to be SwRV
 - To be able to have a 4-digit publication year appended as necessary, e.g., KJB-1611
 - To be able to have an edition string appended as necessary KJB!MBS_1997_Printing or KJB-1769!MBS_1997_Printing
+
+## Folders
+
+- [sourceXML](sourceXML/): the master data file, its schema, and a description of the fields
+- [Python](Python/): programs to check, convert, and use the data
+- [derivedFiles](derivedFiles/): files created automatically from the master data file (so don’t edit these)
+
+## Licence
+
+- The data in the [sourceXML](sourceXML/) and [derivedFiles](derivedFiles/) folders is in the public domain ([CC0 1.0](LICENSE)).
+- The programs in the [Python](Python/) folder are licensed under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/) (MPL-2.0).
