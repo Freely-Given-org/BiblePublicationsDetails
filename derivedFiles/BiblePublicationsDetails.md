@@ -78,6 +78,7 @@
 - HCSB: Holman Christian Standard Bible
 - HCSB-NT: Holman Christian Standard Bible New Testament
 - HEB: Hebrew Scriptures
+- HNV: Hebrew Names Version
 - HSE: Holy Scriptures in English
 - ISV: The Holy Bible: International Standard Version
 - JNT: Jewish New Testament
@@ -133,6 +134,7 @@
 - NCPB: New Cambridge Paragraph Bible
 - NEB: New English Bible
 - NET: The NET Bible; New English Translation
+- NHEB: New Heart English Bible
 - NIV: New International Version Bible
 - NIV-2011: New International Version Bible
 - NIV-NT: New International Version Bible New Testament

@@ -348,6 +348,16 @@ See the supplied README.md for more details.
   </BiblePublication>
 
   <BiblePublication type="translation">
+    <referenceAbbreviation>HNV</referenceAbbreviation>
+    <publicationName lang="en">Hebrew Names Version</publicationName>
+    <languageCode>en</languageCode>
+    <publisherName>eBible.org</publisherName>
+    <licence>Public Domain</licence>
+    <webLink>https://eBible.org/find/show.php?id=engwmb</webLink>
+    <publisherLink>https://eBible.org/</publisherLink>
+  </BiblePublication>
+
+  <BiblePublication type="translation">
     <referenceAbbreviation>ISV</referenceAbbreviation>
     <publicationName lang="en">The Holy Bible: International Standard Version</publicationName>
     <languageCode>en</languageCode>
@@ -397,14 +407,22 @@ See the supplied README.md for more details.
     <referenceAbbreviation>LSB</referenceAbbreviation>
     <publicationName lang="en">Legacy Standard Bible</publicationName>
     <languageCode>en</languageCode>
-    <publisherName>Lockman Foundation</publisherName>
-    <webLink>https://lsbible.org</webLink>
+    <publisherName>Three Sixteen Publishing</publisherName>
+    <translator>The Master's Seminary</translator>
+    <derivedFrom>NASB95</derivedFrom>
+    <publicationDate>2021</publicationDate>
+    <webLink>https://LSBible.org</webLink>
+    <webLink>https://en.wikipedia.org/wiki/Legacy_Standard_Bible</webLink>
   </BiblePublication>
 
   <BiblePublication type="translation">
     <referenceAbbreviation>LSV</referenceAbbreviation>
     <publicationName lang="en">Literal Standard Version</publicationName>
     <languageCode>en</languageCode>
+    <licence>Creative Commons Attribution-ShareAlike License</licence>
+    <publicationDate>2020</publicationDate>
+    <derivedFrom>YLT</derivedFrom>
+    <webLink>https://en.wikipedia.org/wiki/Literal_Standard_Version</webLink>
   </BiblePublication>
 
   <BiblePublication type="translation">
@@ -426,6 +444,14 @@ See the supplied README.md for more details.
     <publicationName lang="en">New American Standard Version</publicationName>
     <languageCode>en</languageCode>
     <publisherName>Lockman Foundation</publisherName>
+  </BiblePublication>
+
+  <BiblePublication type="translation">
+    <referenceAbbreviation>NHEB</referenceAbbreviation>
+    <publicationName lang="en">New Heart English Bible</publicationName>
+    <languageCode>en</languageCode>
+    <publisherName>Wayne A. Mitchell</publisherName>
+    <webLink>https://NHEB.net/</webLink>
   </BiblePublication>
 
   <BiblePublication type="translation">
@@ -565,6 +591,7 @@ See the supplied README.md for more details.
     <publisherName>eBible.org</publisherName>
     <licence>Public Domain</licence>
     <webLink>https://worldenglish.bible/</webLink>
+    <webLink>https://eBible.org/find/show.php?id=engweb</webLink>
     <publisherLink>https://eBible.org/</publisherLink>
   </BiblePublication>
 

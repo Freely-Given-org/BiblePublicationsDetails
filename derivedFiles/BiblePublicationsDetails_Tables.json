@@ -709,6 +709,28 @@
       ],
       "languageCode": "en"
     },
+    "HNV_translation": {
+      "referenceAbbreviation": "HNV",
+      "type": "translation",
+      "publicationNames": [
+        [
+          "en",
+          "Hebrew Names Version"
+        ]
+      ],
+      "languageCode": "en",
+      "publisherName": [
+        [
+          "en",
+          "eBible.org"
+        ]
+      ],
+      "webLink": [
+        "https://eBible.org/find/show.php?id=engwmb"
+      ],
+      "publisherLink": "https://eBible.org/",
+      "licence": "Public Domain"
+    },
     "ISV_translation": {
       "referenceAbbreviation": "ISV",
       "type": "translation",
@@ -819,14 +841,22 @@
         ]
       ],
       "languageCode": "en",
+      "publicationDate": "2021",
+      "translator": [
+        "The Master's Seminary"
+      ],
       "publisherName": [
         [
           "en",
-          "Lockman Foundation"
+          "Three Sixteen Publishing"
         ]
       ],
+      "derivedFrom": [
+        "NASB95"
+      ],
       "webLink": [
-        "https://lsbible.org"
+        "https://LSBible.org",
+        "https://en.wikipedia.org/wiki/Legacy_Standard_Bible"
       ]
     },
     "LSV_translation": {
@@ -838,7 +868,15 @@
           "Literal Standard Version"
         ]
       ],
-      "languageCode": "en"
+      "languageCode": "en",
+      "publicationDate": "2020",
+      "derivedFrom": [
+        "YLT"
+      ],
+      "webLink": [
+        "https://en.wikipedia.org/wiki/Literal_Standard_Version"
+      ],
+      "licence": "Creative Commons Attribution-ShareAlike License"
     },
     "MJLT_translation": {
       "referenceAbbreviation": "MJLT",
@@ -889,6 +927,26 @@
           "en",
           "Lockman Foundation"
         ]
+      ]
+    },
+    "NHEB_translation": {
+      "referenceAbbreviation": "NHEB",
+      "type": "translation",
+      "publicationNames": [
+        [
+          "en",
+          "New Heart English Bible"
+        ]
+      ],
+      "languageCode": "en",
+      "publisherName": [
+        [
+          "en",
+          "Wayne A. Mitchell"
+        ]
+      ],
+      "webLink": [
+        "https://NHEB.net/"
       ]
     },
     "OET_translation": {
@@ -1208,7 +1266,8 @@
         ]
       ],
       "webLink": [
-        "https://worldenglish.bible/"
+        "https://worldenglish.bible/",
+        "https://eBible.org/find/show.php?id=engweb"
       ],
       "publisherLink": "https://eBible.org/",
       "licence": "Public Domain"
@@ -9608,6 +9667,9 @@
     "GNB": [
       "GNB_translation"
     ],
+    "HNV": [
+      "HNV_translation"
+    ],
     "ISV": [
       "ISV_translation"
     ],
@@ -9640,6 +9702,9 @@
     ],
     "NASB": [
       "NASB_translation"
+    ],
+    "NHEB": [
+      "NHEB_translation"
     ],
     "OET": [
       "OET_translation"
@@ -10330,6 +10395,12 @@
     "GNB_translation": [
       "GNB_translation"
     ],
+    "HNV": [
+      "HNV_translation"
+    ],
+    "HNV_translation": [
+      "HNV_translation"
+    ],
     "ISV": [
       "ISV_translation"
     ],
@@ -10395,6 +10466,12 @@
     ],
     "NASB_translation": [
       "NASB_translation"
+    ],
+    "NHEB": [
+      "NHEB_translation"
+    ],
+    "NHEB_translation": [
+      "NHEB_translation"
     ],
     "OET": [
       "OET_translation"
