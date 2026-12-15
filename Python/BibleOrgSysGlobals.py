@@ -1,25 +1,16 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run
+# -*- coding: utf-8 -*-
+# SPDX-License-Identifier: MPL-2.0
 #
 # BibleOrgSysGlobals.py for BibleBooksCodes
 #
 # Module handling Global functions and variables for our Bible Organisational System
 #
-# Copyright (C) 2010-2022 Robert Hunt
+# Copyright (C) 2010-2026 Robert Hunt
 # Author: Robert Hunt <Freely.Given.org+BOS@gmail.com>
-# License: See gpl-3.0.txt
-#
-#   This program is free software: you can redistribute it and/or modify
-#   it under the terms of the GNU General Public License as published by
-#   the Free Software Foundation, either version 3 of the License, or
-#   (at your option) any later version.
-#
-#   This program is distributed in the hope that it will be useful,
-#   but WITHOUT ANY WARRANTY; without even the implied warranty of
-#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#   GNU General Public License for more details.
-#
-#   You should have received a copy of the GNU General Public License
-#   along with this program.  If not, see <https://www.gnu.org/licenses/>.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 """
 Module handling global variables
@@ -1413,7 +1404,7 @@ def introduceProgram( theirName:str, theirProgramNameVersion:str, theirLastModif
 
     vPrint( 'Normal', DEBUGGING_THIS_MODULE, """  This program comes with ABSOLUTELY NO WARRANTY.
   It is free software, and you are welcome to redistribute it freely.
-  See the CC0 licence in file 'LICENSE' for more details.
+  The code is licensed MPL-2.0 and the data CC0 1.0 -- see README.md for more details.
   """ )
 # end of BibleOrgSysGlobals.introduceProgram function
 

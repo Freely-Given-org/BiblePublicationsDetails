@@ -16,8 +16,8 @@
 - BBE: Bible in Basic English
 - BHIB: Bible Hub Interlinear Bible
 - BHP-GNT: Bunning Heuristic Prototype Greek New Testament
-- BHS: [('lat', 'Biblia Hebraica Stuttgartensia')]
-- BJ: Unknown
+- BHS: Biblia Hebraica Stuttgartensia (la)
+- BJ: Gospel of John in Saxon
 - BLB: Berean Literal Bible
 - BNTG-1: Theodore Beza’s Greek New Testament -- 1st edition
 - BNTG-10: Theodore Beza’s Greek New Testament -- 10th edition
@@ -45,7 +45,7 @@
 - DHE: The Delitzsch Hebrew Gospels (translation)
 - DLNT: Disciples Literal New Testament
 - DRA: Douay-Rheims 1899 American Edition
-- DRB: [('en', 'The Douay-Rheims Bible'), ('en', 'The Rheims-Douay Bible')]
+- DRB: The Douay-Rheims Bible; The Rheims-Douay Bible
 - DRB-1: Douay-Rheims Bible revision
 - DSS: The Dead Sea Scrolls: A New Translation
 - EBR: Emphasized Bible
@@ -65,66 +65,52 @@
 - ESV: English Standard Version
 - EXV: The Expanded Bible
 - GB: Geneva Bible
-- GENERIC: Generic with Deuterocanon
-- GENERIC-80-RU: Generic Russian with Deuterocanon
-- GENERIC-Catholic-80: Generic with Deuterocanon
-- GENERIC-CatholicEsther16-80: Generic with Deuterocanon
-- GENERIC-EN: Generic with Deuterocanon
-- GENERIC-German-80: Generic with Deuterocanon
-- GENERIC-KJB-66: Generic Protestant
-- GENERIC-KJB-66-EN: Generic English Protestant
-- GENERIC-KJB-80: Generic with Deuterocanon
-- GENERIC-KJB-80-EN: Generic English with Deuterocanon
-- GENERIC-KJB-EN: Generic English with Deuterocanon
-- GENERIC-Leningrad-80: Generic with Deuterocanon
-- GENERIC-NRSV-80: Generic with Deuterocanon
-- GENERIC-Original-80: Generic with Deuterocanon
-- GENERIC-RSV-80: Generic with Deuterocanon
-- GENERIC-Synodal-80: Generic with Deuterocanon
-- GENERIC-Vulgate-82: Generic with Deuterocanon
 - GNB: Good News Bible
 - GNC: God’s New Covenant: A New Testament Translation
-- GNT: [('en', 'Good News Bible'), ('en', 'Good News Translation'), ('en', 'Today’s English Version')]
-- GNT-NT: [('en', 'Good News Bible New Testament'), ('en', 'Good News Translation New Testament'), ('en', 'Today’s English Version New Testament')]
+- GNT: Good News Bible; Good News Translation; Today’s English Version
+- GNT-NT: Good News Bible New Testament; Good News Translation New Testament; Today’s English Version New Testament
 - GW: God’s Word
 - GenB: Geneva Bible
 - GenB-NT: Geneva Bible New Testament
 - GoodSp: The New Testament: An American Translation
-- GrtB: [('en', 'Great Bible'), ('en', 'Cromwell Bible'), ('en', 'Whitchurch’s Bible'), ('en', 'The Chained Bible')]
+- GrtB: Great Bible; Cromwell Bible; Whitchurch’s Bible; The Chained Bible
 - HARWOOD: Harwood Bible
 - HCSB: Holman Christian Standard Bible
 - HCSB-NT: Holman Christian Standard Bible New Testament
 - HEB: Hebrew Scriptures
+- HNV: Hebrew Names Version
 - HSE: Holy Scriptures in English
 - ISV: The Holy Bible: International Standard Version
 - JNT: Jewish New Testament
 - JPS: The Holy Scriptures According to the Masoretic Text
 - KJ21: 21st Century King James Version
 - KJB: King James Bible
-- KJB-1611: [('en', 'King James Bible'), ('en', 'King James Version'), ('en', 'Authorized Version')]
-- KJB-1611!BB: [('en', 'King James Bible'), ('en', 'Authorized Version'), ('en', 'Also known as "The Basketball Bible"')]
-- KJB-1611a: [('en', 'King James Bible'), ('en', 'Also known as "The Judas Bible"')]
-- KJB-1629: [('en', 'King James Bible -- 1st revision'), ('en', 'Authorized Version -- 1st revision')]
-- KJB-1631: [('en', 'King James Bible'), ('en', 'Also known as "The Wicked Bible"')]
-- KJB-1638: [('en', 'King James Bible -- 2nd revision'), ('en', 'Authorized Version -- 2nd revision')]
-- KJB-1653: [('en', 'King James Bible'), ('en', 'Also known as "The Unrighteous Bible"')]
+- KJB-1611: King James Bible; King James Version; Authorized Version
+- KJB-1611!BB: King James Bible; Authorized Version; Also known as "The Basketball Bible"
+- KJB-1611a: King James Bible; Also known as "The Judas Bible"
+- KJB-1629: King James Bible -- 1st revision; Authorized Version -- 1st revision
+- KJB-1631: King James Bible; Also known as "The Wicked Bible"
+- KJB-1638: King James Bible -- 2nd revision; Authorized Version -- 2nd revision
+- KJB-1653: King James Bible; Also known as "The Unrighteous Bible"
 - KJB-1726: King James Bible
-- KJB-1727: [('en', 'King James Bible'), ('en', 'Also known as "The Vinegar Bible"')]
-- KJB-1762: [('en', 'King James Bible -- 3rd revision'), ('en', 'Authorized Version -- 3rd revision')]
-- KJB-1769: [('en', 'King James Bible -- 4th revision'), ('en', 'Authorized Version -- 4th revision')]
-- KJB-1769!edition: [('en', 'King James Bible'), ('en', 'Authorized Version')]
+- KJB-1727: King James Bible; Also known as "The Vinegar Bible"
+- KJB-1762: King James Bible -- 3rd revision; Authorized Version -- 3rd revision
+- KJB-1769: King James Bible -- 4th revision; Authorized Version -- 4th revision
+- KJB-1769!edition: King James Bible; Authorized Version
 - KJB-1792: King James Bible
-- KJB-1795: [('en', 'King James Bible'), ('en', 'Also known as "The Murderers Bible"')]
+- KJB-1795: King James Bible; Also known as "The Murderers Bible"
 - KJB-1807: King James Bible Oxford Edition
 - KJB-1964: King James Bible
 - KJV2000: King James 2000 Version
 - KJVER: King James Version Easy Reading
 - KTK: Keys of the Kingdom Holy Bible
 - LB: Living Bible
+- LG: The Lindisfarne Gospels
+- LGE: The Lindisfarne Gospels in English
 - LSB: Legacy Standard Bible
 - LSV: Literal Standard Version
 - LUT: Luther Bible
-- LXX: [('en', 'Septuagint Translation of the Hebrew Bible'), ('en', 'LXX')]
+- LXX: Septuagint Translation of the Hebrew Bible; LXX
 - MACE: Mace Bible
 - MB: Matthew’s Bible
 - MBT-2002: Matigsalug
@@ -147,7 +133,8 @@
 - NASB95: New American Standard Bible
 - NCPB: New Cambridge Paragraph Bible
 - NEB: New English Bible
-- NET: [('en', 'The NET Bible'), ('en', 'New English Translation')]
+- NET: The NET Bible; New English Translation
+- NHEB: New Heart English Bible
 - NIV: New International Version Bible
 - NIV-2011: New International Version Bible
 - NIV-NT: New International Version Bible New Testament
@@ -155,18 +142,18 @@
 - NIrV: New International Readers Version Bible
 - NIrV-NT: New International Readers Version Bible New Testament
 - NIrV-OT: New International Readers Version Bible Old Testament
-- NKJB: Mew King James Bible
-- NKJB-NT: Mew King James Bible New Testament
+- NKJB: New King James Bible; New King James Version
+- NKJB-NT: New King James Bible New Testament; New King James Version New Testament
 - NLT: New Living Translation
 - NLTse: New Living Translation Second Edition
 - NLTse-2: New Living Translation Second Edition
 - NRSV: New Revised Standard Version
+- NRSVUE: New Revised Standard Version Updated Edition
 - NTG: Greek Scriptures
 - NTLT: The New Testament in the Language of Today: An American Translation
 - OEB: Open English Bible
 - OET: Open English Translation
 - OJB: Orthodox Jewish Bible
-- ORIGINAL: Original Hebrew and Greek
 - OSHB: Open Scriptures Hebrew Bible
 - REB: Revised English Bible
 - REV: Revised English Version
@@ -208,12 +195,12 @@
 - UKJV: Updated King James Version
 - ULT: unfoldingWord® Literal Text
 - UST: unfoldingWord® Simplified Text
-- VUL: [('en', 'Vulgate'), ('lat', 'Versio Vulgata'), ('lat', 'Biblia Sacra Vulgata')]
+- VUL: Vulgate; Versio Vulgata (la); Biblia Sacra Vulgata (la)
 - Voice: The Voice Bible
 - WE: Worldwide English New Testament
 - WEB: World English Bible
 - WEB-NT: World English Bible New Testament
-- WEBSTER: [('en', 'The Common Version'), ('en', 'Webster Bible'), ('en', 'Webster’s Revision')]
+- WEBSTER: The Common Version; Webster Bible; Webster’s Revision
 - WELLS: The Common Translation Corrected
 - WESLEY: Wesley Bible
 - WHITBY: Whitby Version

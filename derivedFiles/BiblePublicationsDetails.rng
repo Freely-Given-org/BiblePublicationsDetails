@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <!--
+    BiblePublicationsDetails.rnc           Relax NG Compact Syntax schema file
+      Version 0.30
+      Last modified: 2026-12-16
+    
+    Run these from the top folder of the repo.
+    To convert to RNG, use
+          trang sourceXML/BiblePublicationsDetails.rnc derivedFiles/BiblePublicationsDetails.rng
+    To validate against both the .rng file and the internal DTD, use
+          xmllint - -noout - -relaxng derivedFiles/BiblePublicationsDetails.rng - -valid sourceXML/BiblePublicationsDetails.xml
+    
+    See the supplied README.md file for more information.
+    
+    Note: ? = optional (zero or one), * = zero or more, + = one or more, & = in any order
+    
+  -->
+  <!-- The root element -->
+  <start>
+    <ref name="BiblePublications"/>
+  </start>
+  <!-- A single header, then multiple BiblePublication entries -->
+  <define name="BiblePublications">
+    <element name="BiblePublications">
+      <ref name="header"/>
+      <oneOrMore>
+        <ref name="BiblePublication"/>
+      </oneOrMore>
+    </element>
+  </define>
+  <define name="header">
+    <element name="header">
+      <zeroOrMore>
+        <ref name="revisionDesc"/>
+      </zeroOrMore>
+      <ref name="work"/>
+    </element>
+  </define>
+  <define name="revisionDesc">
+    <element name="revisionDesc">
+      <element name="date">
+        <data type="date"/>
+      </element>
+      <oneOrMore>
+        <element name="p">
+          <data type="string"/>
+        </element>
+      </oneOrMore>
+    </element>
+  </define>
+  <define name="work">
+    <element name="work">
+      <element name="version">
+        <data type="decimal"/>
+      </element>
+      <element name="date">
+        <data type="date"/>
+      </element>
+      <element name="title">
+        <ref name="text1"/>
+      </element>
+      <oneOrMore>
+        <element name="contributor">
+          <attribute name="role">
+            <choice>
+              <value>com</value>
+              <value>cre</value>
+              <value>edt</value>
+            </choice>
+          </attribute>
+          <ref name="text1"/>
+        </element>
+      </oneOrMore>
+      <element name="rights">
+        <ref name="text1"/>
+      </element>
+      <zeroOrMore>
+        <element name="identifier">
+          <attribute name="type">
+            <value>URL</value>
+          </attribute>
+          <data type="anyURI"/>
+        </element>
+      </zeroOrMore>
+    </element>
+  </define>
+  <!-- Text with no leading or trailing whitespace -->
+  <define name="text1">
+    <data type="string">
+      <param name="pattern">\S|\S.*\S</param>
+    </data>
+  </define>
+  <!-- An abbreviation is a single token -->
+  <define name="abbreviation">
+    <data type="string">
+      <param name="pattern">[^\s,]{2,}</param>
+    </data>
+  </define>
+  <!-- IETF BCP 47 language tag: language, then optional script (ISO 15924), region, and variants, e.g., en, grc, sr-Cyrl, pt-BR -->
+  <define name="languageTag">
+    <data type="string">
+      <param name="pattern">[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?(-([a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*</param>
+    </data>
+  </define>
+  <!-- A year, or an approximate year, or a range of years, or ??? if it's not known -->
+  <define name="dateText">
+    <ref name="text1"/>
+  </define>
+  <define name="BiblePublication">
+    <element name="BiblePublication">
+      <attribute name="type">
+        <choice>
+          <value>original</value>
+          <value>translation</value>
+          <value>revision</value>
+          <value>edition</value>
+        </choice>
+      </attribute>
+      <interleave>
+        <element name="referenceAbbreviation">
+          <ref name="abbreviation"/>
+        </element>
+        <optional>
+          <element name="alternativeAbbreviations">
+            <data type="string">
+              <param name="pattern">[^\s,]{2,}(,[^\s,]{2,})*</param>
+            </data>
+          </element>
+        </optional>
+        <optional>
+          <element name="recommendedAlternativeAbbreviation">
+            <ref name="abbreviation"/>
+          </element>
+        </optional>
+        <element name="languageCode">
+          <ref name="languageTag"/>
+        </element>
+        <oneOrMore>
+          <element name="publicationName">
+            <attribute name="lang">
+              <ref name="languageTag"/>
+            </attribute>
+            <ref name="text1"/>
+          </element>
+        </oneOrMore>
+        <zeroOrMore>
+          <element name="publisherName">
+            <optional>
+              <attribute name="lang">
+                <ref name="languageTag"/>
+              </attribute>
+            </optional>
+            <ref name="text1"/>
+          </element>
+        </zeroOrMore>
+        <optional>
+          <element name="publisherLink">
+            <data type="anyURI"/>
+          </element>
+        </optional>
+        <zeroOrMore>
+          <element name="translator">
+            <ref name="text1"/>
+          </element>
+        </zeroOrMore>
+        <zeroOrMore>
+          <element name="derivedFrom">
+            <ref name="abbreviation"/>
+          </element>
+        </zeroOrMore>
+        <zeroOrMore>
+          <element name="usesText">
+            <ref name="abbreviation"/>
+          </element>
+        </zeroOrMore>
+        <optional>
+          <element name="completionDate">
+            <ref name="dateText"/>
+          </element>
+        </optional>
+        <optional>
+          <element name="publicationDate">
+            <ref name="dateText"/>
+          </element>
+        </optional>
+        <optional>
+          <element name="copyright">
+            <ref name="text1"/>
+          </element>
+        </optional>
+        <optional>
+          <element name="licence">
+            <ref name="text1"/>
+          </element>
+        </optional>
+        <optional>
+          <element name="versificationSystem">
+            <ref name="abbreviation"/>
+          </element>
+        </optional>
+        <optional>
+          <element name="punctuationSystem">
+            <ref name="abbreviation"/>
+          </element>
+        </optional>
+        <optional>
+          <element name="bookOrderSystem">
+            <ref name="abbreviation"/>
+          </element>
+        </optional>
+        <optional>
+          <element name="booksNamesSystem">
+            <ref name="abbreviation"/>
+          </element>
+        </optional>
+        <optional>
+          <element name="includesBooks">
+            <list>
+              <oneOrMore>
+                <ref name="bookCode"/>
+              </oneOrMore>
+            </list>
+          </element>
+        </optional>
+        <zeroOrMore>
+          <element name="webLink">
+            <data type="anyURI"/>
+          </element>
+        </zeroOrMore>
+        <zeroOrMore>
+          <element name="comment">
+            <ref name="text1"/>
+          </element>
+        </zeroOrMore>
+      </interleave>
+    </element>
+  </define>
+  <!-- BibleOrgSys three-character book code, e.g., GEN, SA1 -->
+  <define name="bookCode">
+    <data type="string">
+      <param name="pattern">[A-Z][A-Z0-9]{2}</param>
+    </data>
+  </define>
+</grammar>
