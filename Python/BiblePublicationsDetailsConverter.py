@@ -18,6 +18,7 @@ Module handling BiblePublicationsDetails.xml to produce C and Python data tables
 
 import logging
 import os.path
+import sys
 from datetime import datetime
 from pathlib import Path
 from xml.etree.ElementTree import ElementTree
@@ -25,7 +26,7 @@ from xml.etree.ElementTree import ElementTree
 import BibleOrgSysGlobals
 from BibleOrgSysGlobals import vPrint
 
-LAST_MODIFIED_DATE = '2026-12-16' # by RJH
+LAST_MODIFIED_DATE = '2026-12-17' # by RJH
 SHORT_PROGRAM_NAME = "BiblePublicationsDetailsConverter"
 PROGRAM_NAME = "Bible Publications Details converter"
 PROGRAM_VERSION = '0.40'
@@ -545,6 +546,19 @@ class BiblePublicationsDetailsConverter:
 # end of BiblePublicationsDetailsConverter class
 
 
+class ErrorCounter( logging.Handler ):
+    """
+    Counts the logged errors, so that we can return a failure exit code (which is needed for CI).
+    """
+    def __init__( self ) -> None:
+        super().__init__( level=logging.ERROR )
+        self.count = 0
+
+    def emit( self, record ) -> None:
+        self.count += 1
+# end of ErrorCounter class
+
+
 
 def briefDemo() -> None:
     """
@@ -578,7 +592,13 @@ if __name__ == '__main__':
     parser = BibleOrgSysGlobals.setup( SHORT_PROGRAM_NAME, PROGRAM_VERSION, LAST_MODIFIED_DATE )
     BibleOrgSysGlobals.addStandardOptionsAndProcess( parser, exportAvailable=True )
 
+    errorCounter = ErrorCounter()
+    logging.getLogger().addHandler( errorCounter )
+
     fullDemo()
 
     BibleOrgSysGlobals.closedown( PROGRAM_NAME, PROGRAM_VERSION )
+
+    if errorCounter.count:
+        sys.exit( f"FAILED: {errorCounter.count} error(s) logged (use --errors to display them)" ) # Exit code is 1
 # end of BiblePublicationsDetailsConverter.py

@@ -1,0 +1,34 @@
+name: check-data
+
+# Checks the master data file. Doesn't change anything in the repository.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install xmllint
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libxml2-utils
+
+      # Includes checking for leading and trailing whitespace
+      - name: Validate against the schema and the DTD
+        run: xmllint --noout --relaxng derivedFiles/BiblePublicationsDetails.rng --valid sourceXML/BiblePublicationsDetails.xml
+
+      # Includes checking for duplicated books and reference abbreviations.
+      # Still run this if the step above fails, so that all of the problems are reported together.
+      - name: Run the converter's strict checks
+        if: ${{ !cancelled() }}
+        run: python3 Python/BiblePublicationsDetailsConverter.py --strict --errors
