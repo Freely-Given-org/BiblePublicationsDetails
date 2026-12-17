@@ -37,6 +37,44 @@ DEBUGGING_THIS_MODULE = False
 
 REPO_FOLDERPATH = Path( __file__ ).resolve().parent.parent # So it doesn't matter which folder we're run from
 
+# The book order systems are in the BibleOrgSys repository, so we can only check them if it's beside this one
+BOOK_ORDERS_FOLDERPATH = REPO_FOLDERPATH.parent.joinpath( 'BibleOrgSys/BibleOrgSys/DataFiles/BookOrders/' )
+BOOK_ORDERS_FILENAME_PREFIX = 'BibleBookOrder_'
+
+
+def loadBookOrders( folderpath:Path=BOOK_ORDERS_FOLDERPATH ) -> dict[str,list[str]]:
+    """
+    Load the BibleOrgSys book order systems.
+
+    Returns a dictionary of system names with their ordered lists of book codes
+        (which is empty if the files can't be found).
+    """
+    bookOrders = {}
+    for filepath in sorted( folderpath.glob( f'{BOOK_ORDERS_FILENAME_PREFIX}*.xml' ) ):
+        systemName = filepath.stem.removeprefix( BOOK_ORDERS_FILENAME_PREFIX )
+        bookOrders[systemName] = [bookElement.text for bookElement in ElementTree().parse( filepath ).findall( 'book' )]
+    if not bookOrders:
+        logging.warning( f"Unable to check the book orders because there's no {BOOK_ORDERS_FILENAME_PREFIX}*.xml files in {folderpath}" )
+    return bookOrders
+# end of loadBookOrders
+
+
+def findBookOrderProblems( bookList:list[str], systemBookList:list[str] ) -> list[str]:
+    """
+    Compare the included books with a book order system (which can also contain other books).
+
+    Returns a list of descriptions of any problems.
+    """
+    problems = []
+    if missingBooks := [BBB for BBB in bookList if BBB not in systemBookList]:
+        problems.append( f"doesn't contain {' '.join(missingBooks)}" )
+    knownBooks = [BBB for BBB in bookList if BBB in systemBookList]
+    for BBB1,BBB2 in zip( knownBooks, knownBooks[1:] ):
+        if systemBookList.index( BBB2 ) < systemBookList.index( BBB1 ):
+            problems.append( f"has {BBB2} before {BBB1}" )
+    return problems
+# end of findBookOrderProblems
+
 
 # @singleton # Can only ever have one instance
 class BiblePublicationsDetailsConverter:
@@ -78,7 +116,7 @@ class BiblePublicationsDetailsConverter:
         self.header, self._XMLTree = None, None
         self.__dataDicts = None
 
-        # NOTE: The book codes and the versification, etc. system names are checked when BibleOrgSys imports this data
+        # NOTE: The book codes and the versification and punctuation system names are checked when BibleOrgSys imports this data
 
         self._defaultOutputFolderpath = REPO_FOLDERPATH.joinpath( 'derivedFiles/' )
     # end of BiblePublicationsDetailsConverter.__init__
@@ -175,6 +213,7 @@ class BiblePublicationsDetailsConverter:
 
         abbreviationList, abbreviationDict = [], {}
         publicationDict = defaultdict(list)
+        bookOrders = loadBookOrders()
         for j,element in enumerate(self._XMLTree):
             if element.tag == self._mainElementTag:
                 # Check compulsory attributes on this main element
@@ -261,6 +300,15 @@ class BiblePublicationsDetailsConverter:
                     for BBB in bookList:
                         if bookList.count( BBB ) > 1:
                             logging.error( f"Multiple {BBB!r} Bible book codes found in 'includesBooks' in record with referenceAbbreviation {referenceAbbreviation!r} (record {j})" )
+
+                # These are only warnings because some of the existing entries still need to be corrected
+                bookOrderSystemName = element.findtext( 'bookOrderSystem' )
+                if bookOrders and bookOrderSystemName and bookOrderSystemName not in ('None', 'Unknown'):
+                    if bookOrderSystemName not in bookOrders:
+                        logging.warning( f"Unknown {bookOrderSystemName!r} book order system in record with referenceAbbreviation {referenceAbbreviation!r} (record {j})" )
+                    elif element.find('includesBooks') is not None:
+                        if problems := findBookOrderProblems( element.find('includesBooks').text.split(), bookOrders[bookOrderSystemName] ):
+                            logging.warning( f"'includesBooks' doesn't match the book order system in record with referenceAbbreviation {referenceAbbreviation!r} (record {j}): {bookOrderSystemName!r} {', '.join(problems)}" )
 
             else:
                 logging.warning( f"Unexpected element: {element.tag} in record {j}" )

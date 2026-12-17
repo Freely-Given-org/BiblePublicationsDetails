@@ -12,11 +12,25 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: BiblePublicationsDetails
+
 jobs:
   check-data:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          path: BiblePublicationsDetails
+
+      # The converter looks for the book order systems in a BibleOrgSys folder beside this repository
+      - name: Get the book order systems from BibleOrgSys
+        uses: actions/checkout@v7
+        with:
+          repository: Freely-Given-org/BibleOrgSys
+          path: BibleOrgSys
+          sparse-checkout: BibleOrgSys/DataFiles/BookOrders
 
       - name: Install xmllint
         run: |
@@ -28,7 +42,8 @@ jobs:
         run: xmllint --noout --relaxng derivedFiles/BiblePublicationsDetails.rng --valid sourceXML/BiblePublicationsDetails.xml
 
       # Includes checking for duplicated books and reference abbreviations, and for bad derivedFrom and usesText links.
+      # Book order problems are only warnings, so they're displayed but don't cause a failure.
       # Still run this if the step above fails, so that all of the problems are reported together.
       - name: Run the converter's strict checks
         if: ${{ !cancelled() }}
-        run: python3 Python/BiblePublicationsDetailsConverter.py --strict --errors
+        run: python3 Python/BiblePublicationsDetailsConverter.py --strict --warnings
