@@ -29,7 +29,7 @@ from BibleOrgSysGlobals import vPrint
 LAST_MODIFIED_DATE = '2026-12-17' # by RJH
 SHORT_PROGRAM_NAME = "BiblePublicationsDetailsConverter"
 PROGRAM_NAME = "Bible Publications Details converter"
-PROGRAM_VERSION = '0.40'
+PROGRAM_VERSION = '0.41'
 PROGRAM_NAME_VERSION = f'{PROGRAM_NAME} v{PROGRAM_VERSION}'
 
 DEBUGGING_THIS_MODULE = False
@@ -301,14 +301,13 @@ class BiblePublicationsDetailsConverter:
                         if bookList.count( BBB ) > 1:
                             logging.error( f"Multiple {BBB!r} Bible book codes found in 'includesBooks' in record with referenceAbbreviation {referenceAbbreviation!r} (record {j})" )
 
-                # These are only warnings because some of the existing entries still need to be corrected
                 bookOrderSystemName = element.findtext( 'bookOrderSystem' )
                 if bookOrders and bookOrderSystemName and bookOrderSystemName not in ('None', 'Unknown'):
                     if bookOrderSystemName not in bookOrders:
-                        logging.warning( f"Unknown {bookOrderSystemName!r} book order system in record with referenceAbbreviation {referenceAbbreviation!r} (record {j})" )
+                        logging.error( f"Unknown {bookOrderSystemName!r} book order system in record with referenceAbbreviation {referenceAbbreviation!r} (record {j})" )
                     elif element.find('includesBooks') is not None:
                         if problems := findBookOrderProblems( element.find('includesBooks').text.split(), bookOrders[bookOrderSystemName] ):
-                            logging.warning( f"'includesBooks' doesn't match the book order system in record with referenceAbbreviation {referenceAbbreviation!r} (record {j}): {bookOrderSystemName!r} {', '.join(problems)}" )
+                            logging.error( f"'includesBooks' doesn't match the book order system in record with referenceAbbreviation {referenceAbbreviation!r} (record {j}): {bookOrderSystemName!r} {', '.join(problems)}" )
 
             else:
                 logging.warning( f"Unexpected element: {element.tag} in record {j}" )
