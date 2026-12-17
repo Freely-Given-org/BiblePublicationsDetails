@@ -85,7 +85,7 @@ See the supplied README.md for more details.
 
   <header>
     <work>
-      <version>0.31</version>
+      <version>0.32</version>
       <date>2026-12-17</date>
       <title>Bible publications list</title>
       <contributor role="com">Robert Hunt</contributor>
@@ -391,6 +391,7 @@ See the supplied README.md for more details.
     <referenceAbbreviation>AKJB</referenceAbbreviation>
     <publicationName lang="en">Authorised King James Bible</publicationName>
     <languageCode>en</languageCode>
+    <derivedFrom>KJB</derivedFrom>
     <recommendedAlternativeAbbreviation>KJB</recommendedAlternativeAbbreviation>
   </BiblePublication>
 
@@ -817,7 +818,7 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">Tyndale New Testament</publicationName>
     <translator>William Tyndale</translator>
-    <derivedFrom>EGNT</derivedFrom>
+    <derivedFrom>ENTG-3</derivedFrom>
     <completionDate>1525</completionDate>
     <publicationDate>1526</publicationDate>
     <versificationSystem>None</versificationSystem>
@@ -913,7 +914,7 @@ See the supplied README.md for more details.
     <publicationDate>1532</publicationDate>
     <usesText>EL-1</usesText>
     <usesText>NTG</usesText>
-    <usesText>ENTG</usesText>
+    <usesText>ENTG-4</usesText>
     <comment>Latin/Greek diglot</comment>
     <webLink>https://en.wikipedia.org/wiki/Erasmus</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
@@ -927,7 +928,7 @@ See the supplied README.md for more details.
     <translator>Myles Coverdale</translator>
     <derivedFrom>LUT</derivedFrom>
     <derivedFrom>VUL</derivedFrom>
-    <derivedFrom>TYN</derivedFrom>
+    <derivedFrom>TYN-1526</derivedFrom>
     <comment>Also derived from: the Latin version of Paginus, the Zurich version</comment>
     <publicationDate>October 4, 1535</publicationDate>
     <versificationSystem>None</versificationSystem>
@@ -992,7 +993,7 @@ See the supplied README.md for more details.
     <translator>John Rogers</translator>
     <comment>Pen name Thomas Matthew</comment>
     <derivedFrom>CB</derivedFrom>
-    <derivedFrom>TYN</derivedFrom>
+    <derivedFrom>TYN-1526</derivedFrom>
     <publicationDate>1537</publicationDate>
     <comment>Large folio size with extensive marginal notes</comment>
     <versificationSystem>None</versificationSystem>
@@ -1043,10 +1044,10 @@ See the supplied README.md for more details.
     <referenceAbbreviation>SNTG-2</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <translator>Robert Estienne</translator>
-    <derivedFrom>SNTG-1</derivedFrom>
     <publicationName lang="en">Stephanus’ Greek New Testament -- 2nd edition</publicationName>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>SNTG-1</usesText>
     <webLink>https://en.wikipedia.org/wiki/Robert_Estienne</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1056,10 +1057,10 @@ See the supplied README.md for more details.
     <languageCode>grc</languageCode>
     <publicationName lang="en">Stephanus’ Greek New Testament -- 3rd edition</publicationName>
     <translator>Robert Estienne</translator>
-    <derivedFrom>SNTG-2</derivedFrom>
-    <derivedFrom>ENTG-3</derivedFrom>
     <publicationDate>1550</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>SNTG-2</usesText>
+    <usesText>ENTG-3</usesText>
     <webLink>https://en.wikipedia.org/wiki/Robert_Estienne</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1068,10 +1069,10 @@ See the supplied README.md for more details.
     <referenceAbbreviation>SNTG-4</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <translator>Robert Estienne</translator>
-    <derivedFrom>SNTG-3</derivedFrom>
     <publicationName lang="en">Stephanus’ Greek New Testament -- 4th edition</publicationName>
     <publicationDate>1551</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>SNTG-3</usesText>
     <webLink>https://en.wikipedia.org/wiki/Robert_Estienne</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1080,9 +1081,9 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BNTG-1</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <publicationName lang="en">Theodore Beza’s Greek New Testament -- 1st edition</publicationName>
-    <derivedFrom>SNTG-4</derivedFrom>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>SNTG-4</usesText>
     <webLink>https://en.wikipedia.org/wiki/Theodore_Beza</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1091,9 +1092,9 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BNTG-2</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <publicationName lang="en">Theodore Beza’s Greek New Testament -- 2nd edition</publicationName>
-    <derivedFrom>BNTG-1</derivedFrom>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>BNTG-1</usesText>
     <webLink>https://en.wikipedia.org/wiki/Theodore_Beza</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1102,9 +1103,9 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BNTG-3</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <publicationName lang="en">Theodore Beza’s Greek New Testament -- 3rd edition</publicationName>
-    <derivedFrom>BNTG-2</derivedFrom>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>BNTG-2</usesText>
     <webLink>https://en.wikipedia.org/wiki/Theodore_Beza</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1113,9 +1114,9 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BNTG-4</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <publicationName lang="en">Theodore Beza’s Greek New Testament -- 4th edition</publicationName>
-    <derivedFrom>BNTG-3</derivedFrom>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>BNTG-3</usesText>
     <webLink>https://en.wikipedia.org/wiki/Theodore_Beza</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1124,9 +1125,9 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BNTG-5</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <publicationName lang="en">Theodore Beza’s Greek New Testament -- 5th edition</publicationName>
-    <derivedFrom>BNTG-4</derivedFrom>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>BNTG-4</usesText>
     <webLink>https://en.wikipedia.org/wiki/Theodore_Beza</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1135,9 +1136,9 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BNTG-6</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <publicationName lang="en">Theodore Beza’s Greek New Testament -- 6th edition</publicationName>
-    <derivedFrom>BNTG-5</derivedFrom>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>BNTG-5</usesText>
     <webLink>https://en.wikipedia.org/wiki/Theodore_Beza</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1146,9 +1147,9 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BNTG-7</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <publicationName lang="en">Theodore Beza’s Greek New Testament -- 7th edition</publicationName>
-    <derivedFrom>BNTG-6</derivedFrom>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>BNTG-6</usesText>
     <webLink>https://en.wikipedia.org/wiki/Theodore_Beza</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1157,9 +1158,9 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BNTG-8</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <publicationName lang="en">Theodore Beza’s Greek New Testament -- 8th edition</publicationName>
-    <derivedFrom>BNTG-7</derivedFrom>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>BNTG-7</usesText>
     <webLink>https://en.wikipedia.org/wiki/Theodore_Beza</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1168,9 +1169,9 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BNTG-9</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <publicationName lang="en">Theodore Beza’s Greek New Testament -- 9th edition</publicationName>
-    <derivedFrom>BNTG-8</derivedFrom>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>BNTG-8</usesText>
     <webLink>https://en.wikipedia.org/wiki/Theodore_Beza</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1179,9 +1180,9 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BNTG-10</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <publicationName lang="en">Theodore Beza’s Greek New Testament -- 10th edition</publicationName>
-    <derivedFrom>BNTG-9</derivedFrom>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>BNTG-9</usesText>
     <webLink>https://en.wikipedia.org/wiki/Theodore_Beza</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1190,9 +1191,9 @@ See the supplied README.md for more details.
     <referenceAbbreviation>BNTG-11</referenceAbbreviation>
     <languageCode>grc</languageCode>
     <publicationName lang="en">Theodore Beza’s Greek New Testament -- 11th edition</publicationName>
-    <derivedFrom>BNTG-10</derivedFrom>
     <publicationDate>???</publicationDate>
     <usesText>NTG</usesText>
+    <usesText>BNTG-10</usesText>
     <webLink>https://en.wikipedia.org/wiki/Theodore_Beza</webLink>
     <webLink>https://en.wikipedia.org/wiki/Textus_Receptus</webLink>
   </BiblePublication>
@@ -1202,7 +1203,7 @@ See the supplied README.md for more details.
     <languageCode>en</languageCode>
     <publicationName lang="en">Geneva Bible New Testament</publicationName>
     <translator>William Whittingham</translator>
-    <derivedFrom>TYN</derivedFrom>
+    <derivedFrom>TYN-1526</derivedFrom>
     <publicationDate>1557</publicationDate>
     <comment>Including Calvanistic notes</comment>
     <versificationSystem>KJB</versificationSystem>
@@ -1224,7 +1225,7 @@ See the supplied README.md for more details.
     <translator>Anthony Gilby</translator>
     <translator>Thomas Sampson</translator>
     <translator>Willian Cole</translator>
-    <derivedFrom>TYN</derivedFrom>
+    <derivedFrom>TYN-1526</derivedFrom>
     <derivedFrom>GenB-NT</derivedFrom>
     <publicationDate>1560</publicationDate>
     <comment>Produced in quarto size with Calvanistic notes</comment>
@@ -1310,7 +1311,7 @@ See the supplied README.md for more details.
     <publicationName lang="en">Authorized Version</publicationName>
     <alternativeAbbreviations>KJV-1611</alternativeAbbreviations>
     <derivedFrom>BNTG-9</derivedFrom>
-    <derivedFrom>TYN</derivedFrom>
+    <derivedFrom>TYN-1526</derivedFrom>
     <derivedFrom>BB</derivedFrom>
     <derivedFrom>KJB</derivedFrom>
     <publicationDate>1611</publicationDate>
@@ -2408,6 +2409,7 @@ See the supplied README.md for more details.
     <referenceAbbreviation>HSE</referenceAbbreviation>
     <languageCode>en</languageCode>
     <publicationName lang="en">Holy Scriptures in English</publicationName>
+    <derivedFrom>KJB</derivedFrom>
     <publicationDate>2001</publicationDate>
     <versificationSystem>Unknown</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
