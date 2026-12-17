@@ -85,7 +85,7 @@ See the supplied README.md for more details.
 
   <header>
     <work>
-      <version>0.35</version>
+      <version>0.36</version>
       <date>2026-12-17</date>
       <title>Bible publications list</title>
       <contributor role="com">Robert Hunt</contributor>
@@ -822,9 +822,9 @@ See the supplied README.md for more details.
     <publicationDate>1526</publicationDate>
     <versificationSystem>None</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
+    <bookOrderSystem>LutheranBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
-    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
+    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM PE1 PE2 JN1 JN2 JN3 HEB JAM JDE REV</includesBooks>
     <webLink>https://en.wikipedia.org/wiki/William_Tyndale</webLink>
     <webLink>https://en.wikipedia.org/wiki/Tyndale_Bible</webLink>
   </BiblePublication>
@@ -840,9 +840,9 @@ See the supplied README.md for more details.
     <comment>Used italics for words not in the original</comment>
     <versificationSystem>None</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
+    <bookOrderSystem>LutheranBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
-    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
+    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM PE1 PE2 JN1 JN2 JN3 HEB JAM JDE REV</includesBooks>
     <webLink>https://en.wikipedia.org/wiki/William_Tyndale</webLink>
     <webLink>https://en.wikipedia.org/wiki/Tyndale_Bible</webLink>
   </BiblePublication>
@@ -873,9 +873,9 @@ See the supplied README.md for more details.
     <publicationDate>1534</publicationDate>
     <versificationSystem>KJB</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
+    <bookOrderSystem>LutheranBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
-    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
+    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM PE1 PE2 JN1 JN2 JN3 HEB JAM JDE REV</includesBooks>
     <webLink>https://en.wikipedia.org/wiki/Tyndale_Bible</webLink>
   </BiblePublication>
 
@@ -950,9 +950,9 @@ See the supplied README.md for more details.
     <publicationDate>1536</publicationDate>
     <versificationSystem>KJB</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
+    <bookOrderSystem>LutheranBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
-    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
+    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM PE1 PE2 JN1 JN2 JN3 HEB JAM JDE REV</includesBooks>
     <webLink>https://en.wikipedia.org/wiki/Tyndale_Bible</webLink>
   </BiblePublication>
 
@@ -964,9 +964,9 @@ See the supplied README.md for more details.
     <publicationDate>???</publicationDate>
     <versificationSystem>KJB</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
+    <bookOrderSystem>LutheranBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
-    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
+    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM PE1 PE2 JN1 JN2 JN3 HEB JAM JDE REV</includesBooks>
     <webLink>https://en.wikipedia.org/wiki/Tyndale_Bible</webLink>
   </BiblePublication>
 
@@ -978,9 +978,9 @@ See the supplied README.md for more details.
     <publicationDate>???</publicationDate>
     <versificationSystem>KJB</versificationSystem>
     <punctuationSystem>English</punctuationSystem>
-    <bookOrderSystem>EuropeanBible</bookOrderSystem>
+    <bookOrderSystem>LutheranBible</bookOrderSystem>
     <booksNamesSystem>eng_traditional</booksNamesSystem>
-    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM HEB JAM PE1 PE2 JN1 JN2 JN3 JDE REV</includesBooks>
+    <includesBooks>MAT MRK LUK JHN ACT ROM CO1 CO2 GAL EPH PHP COL TH1 TH2 TI1 TI2 TIT PHM PE1 PE2 JN1 JN2 JN3 HEB JAM JDE REV</includesBooks>
     <webLink>https://en.wikipedia.org/wiki/Tyndale_Bible</webLink>
   </BiblePublication>
 
