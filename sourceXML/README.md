@@ -35,7 +35,7 @@ The fields can be in any order. Only the first three are compulsory.
 | `licence` | | |
 | `versificationSystem` | | Name of a BibleOrgSys system (or `None` or `Unknown`) |
 | `punctuationSystem` | | Name of a BibleOrgSys system (or `None` or `Unknown`) |
-| `bookOrderSystem` | | Name of a BibleOrgSys system |
+| `bookOrderSystem` | | Name of a BibleOrgSys system (or `None` or `Unknown`). The books in `includesBooks` should be in this order |
 | `booksNamesSystem` | | Name of a BibleOrgSys system |
 | `includesBooks` | | BibleOrgSys three-character book codes, separated by spaces |
 | `webLink` | Yes | |
