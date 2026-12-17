@@ -27,7 +27,7 @@ jobs:
       - name: Validate against the schema and the DTD
         run: xmllint --noout --relaxng derivedFiles/BiblePublicationsDetails.rng --valid sourceXML/BiblePublicationsDetails.xml
 
-      # Includes checking for duplicated books and reference abbreviations.
+      # Includes checking for duplicated books and reference abbreviations, and for bad derivedFrom and usesText links.
       # Still run this if the step above fails, so that all of the problems are reported together.
       - name: Run the converter's strict checks
         if: ${{ !cancelled() }}

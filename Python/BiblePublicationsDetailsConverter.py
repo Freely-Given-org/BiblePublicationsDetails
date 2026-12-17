@@ -569,6 +569,9 @@ def briefDemo() -> None:
     bpdc = BiblePublicationsDetailsConverter().loadAndValidate()
     vPrint( 'Normal', DEBUGGING_THIS_MODULE, bpdc ) # Print a summary
 
+    if BibleOrgSysGlobals.strictCheckingFlag:
+        bpdc.importDataToPython() # This also checks the derivedFrom and usesText links between entries
+
     if BibleOrgSysGlobals.commandLineArguments.export:
         bpdc.outputSummary()
         bpdc.pickle() # Produce a pickle output file
