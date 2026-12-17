@@ -32,6 +32,10 @@ jobs:
           path: BibleOrgSys
           sparse-checkout: BibleOrgSys/DataFiles/BookOrders
 
+      # Otherwise the converter would only give a warning, and not check the book orders
+      - name: Check that the book order systems were found
+        run: ls ../BibleOrgSys/BibleOrgSys/DataFiles/BookOrders/BibleBookOrder_*.xml
+
       - name: Install xmllint
         run: |
           sudo apt-get update
@@ -41,9 +45,9 @@ jobs:
       - name: Validate against the schema and the DTD
         run: xmllint --noout --relaxng derivedFiles/BiblePublicationsDetails.rng --valid sourceXML/BiblePublicationsDetails.xml
 
-      # Includes checking for duplicated books and reference abbreviations, and for bad derivedFrom and usesText links.
-      # Book order problems are only warnings, so they're displayed but don't cause a failure.
-      # Still run this if the step above fails, so that all of the problems are reported together.
+      # Includes checking for duplicated books and reference abbreviations, for bad derivedFrom and usesText links,
+      #   and that includesBooks is in the order of the bookOrderSystem.
+      # Still run this if a step above fails, so that all of the problems are reported together.
       - name: Run the converter's strict checks
         if: ${{ !cancelled() }}
         run: python3 Python/BiblePublicationsDetailsConverter.py --strict --warnings
