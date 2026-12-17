@@ -85,7 +85,7 @@ See the supplied README.md for more details.
 
   <header>
     <work>
-      <version>0.36</version>
+      <version>0.37</version>
       <date>2026-12-17</date>
       <title>Bible publications list</title>
       <contributor role="com">Robert Hunt</contributor>
@@ -2710,7 +2710,7 @@ See the supplied README.md for more details.
     <referenceAbbreviation>TYN-2nd</referenceAbbreviation>
     <languageCode>en</languageCode>
     <publicationName lang="en">Tyndale New Testament -- 2nd edition</publicationName>
-    <publicationDate>Unknown</publicationDate>
+    <publicationDate>1534</publicationDate>
     <usesText>TYN-NT-2</usesText>
   </BiblePublication>
 
@@ -2718,7 +2718,7 @@ See the supplied README.md for more details.
     <referenceAbbreviation>TYN-3rd</referenceAbbreviation>
     <languageCode>en</languageCode>
     <publicationName lang="en">Tyndale New Testament -- 3rd edition</publicationName>
-    <publicationDate>1534</publicationDate>
+    <publicationDate>1536</publicationDate>
     <usesText>TYN-NT-3</usesText>
   </BiblePublication>
 
