@@ -1,0 +1,61 @@
+# BiblePublicationsDetails.rnc           Relax NG Compact Syntax schema file
+#   Version 0.22
+#   Last modified: 2018-12-12
+#
+# On Linux, to convert to RNG, use
+#       trang BiblePublicationsDetails.rnc DerivedFiles/BiblePublicationsDetails.rng
+# On Linux, to validate against the .rng file, use
+#       xmllint --noout --relaxng DerivedFiles/BiblePublicationsDetails.rng BiblePublicationsDetails.xml
+# or to validate against both this and the internal DTD, use
+#       xmllint --noout --relaxng DerivedFiles/BiblePublicationsDetails.rng --valid BiblePublicationsDetails.xml
+#
+# See the supplied ReadMe.txt file for more information.
+#
+# Note: ? = optional (zero or one), * = zero or more, + = one or more
+#
+
+SemVerType = xsd:string {
+  pattern = "(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-((0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(\.(0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(\+([0-9a-zA-Z-]+(\.[0-9a-zA-Z-]+)*))?"
+}
+# The root element
+start = BookOrderSystems
+
+# A single header, then multiple BibleOrganisationalSystem entries
+BookOrderSystems = element BookOrderSystems
+{   header,
+    BookOrderSystem+
+}
+
+BookList = element book {
+    # Possibly validate against BibleBooksCodes?
+    attribute abbrev {xsd:string {length="3"}}
+}*
+
+
+header  = element header
+{   revisionDesc*,
+    work
+}
+
+revisionDesc = element revisionDesc
+{   element date { xsd:date },
+    element p { xsd:string }+
+}
+
+work = element work
+{   element version { SemVerType },
+    element date { xsd:date },
+    element title { xsd:string },
+    element contributor { attribute role {"com"|"cre"|"edt"}, xsd:string }+,
+    element identifier { attribute type {"URL"}, xsd:anyURI }*,
+    element rights { xsd:string }
+}
+
+BookOrderSystem = element BookOrderSystem
+{
+    element systemName { xsd:string { minLength="3" } },
+    element canonical {BookList},
+    element deuterocanonical {BookList}?,
+    element apocryphal {BookList}?,
+    element combined {BookList}?
+}

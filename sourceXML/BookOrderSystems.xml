@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+This file gives a table of available Bible publications including
+    A unique English publication publicationName (as a comment only)
+        (This table should be language agnostic although English is used as a meta-language.)
+    A unique reference abbreviation
+    The type:   original    e.g., Hebrew/Greek scriptures
+                translation e.g., 1611 King James Bible (KJB)
+                revision    e.g., 1769 King James Bible
+                edition     e.g., NIV Women’s Study Bible (An edition uses a translation)
+    The definitive names with the language specified as an ISO 639-3 code in an attribute.
+    A versificationSystem publicationName field which directs to that versification system.
+    A punctuationSystem publicationName field which directs to the punctuation system.
+        None and Unknown are also valid entries for the system publicationName fields.
+
+The historical data encoded in this document is approximate only.
+It’s impossible to accurately list all of the adjustments and revisions of texts that were made,
+especially since the text of some early versions is no longer available.
+
+Language codes use IETF BCP47 language tags: https://en.wikipedia.org/wiki/IETF_language_tag.
+
+The data is preceded by a header of the same format as an OSIS header.
+
+Note that most of the data is supplied as XML elements, not attributes.
+
+Although an internal DTD is included, a Relax NG (RNC) schema is also supplied for better validation.
+
+See the supplied README.md for more details.
+-->
+<!DOCTYPE BookOrderSystems [
+
+  <!ENTITY % bookList "(book+)">
+
+    <!ELEMENT BookOrderSystems (header,BookOrderSystem+)>
+        <!ELEMENT header (revisionDesc*,work)>
+            <!ELEMENT revisionDesc (date,p+)>
+                <!ELEMENT date (#PCDATA)>
+                <!ELEMENT p (#PCDATA)>
+            <!ELEMENT work (version,date,title,contributor+,identifier*,rights)>
+                <!ELEMENT version (#PCDATA)>
+                <!ELEMENT title (#PCDATA)>
+                <!ELEMENT contributor (#PCDATA)>
+                    <!ATTLIST contributor role (com|cre|edt) #REQUIRED>
+                <!ELEMENT identifier (#PCDATA)>
+                    <!ATTLIST identifier type (URL) #REQUIRED>
+                <!ELEMENT rights (#PCDATA)>
+        <!ELEMENT BookOrderSystem (systemName,canonical,combined?,deuterocanonical*,apocryphal*)>
+          <!ELEMENT systemName (#PCDATA)>
+          <!ELEMENT canonical (book+)>
+            <!ELEMENT book EMPTY >
+              <!ATTLIST book abbrev CDATA #REQUIRED>
+          <!ELEMENT combined (book+)>
+          <!ELEMENT deuterocanonical (book+)>
+          <!ELEMENT apocryphal (book+)>
+
+]>
+
+<BookOrderSystems>
+
+  <header>
+    <work>
+      <version>0.0.1</version>
+      <date>2026-12-12</date>
+      <title>Book Order List</title>
+      <contributor role="com">Dandelion Good</contributor>
+      <identifier type="URL">https://en.wikipedia.org/wiki/English_translations_of_the_Bible</identifier>
+      <identifier type="URL">https://en.wikipedia.org/wiki/List_of_English_Bible_translations</identifier>
+      <identifier type="URL">https://www.biblicaltraining.org/history-english-bible/daniel-wallace/foundations</identifier>
+      <identifier type="URL">https://www.lockman.org/nasb/nasbprin.php</identifier>
+      <identifier type="URL">https://www.blainerobison.com/bible/bible-abbreviations.htm</identifier>
+      <rights>Public Domain</rights>
+</work>
+  </header>
+
+<BookOrderSystem>
+  <systemName>EuropeanBible</systemName>
+  <canonical>
+    <book abbrev="GEN" />
+    <book abbrev="EXO" />
+    <book abbrev="LEV" />
+    <book abbrev="NUM" />
+    <book abbrev="DEU" />
+    <book abbrev="JOS" />
+    <book abbrev="JDG" />
+    <book abbrev="RUT" />
+    <book abbrev="SA1" />
+    <book abbrev="SA2" />
+    <book abbrev="KI1" />
+    <book abbrev="KI2" />
+    <book abbrev="CH1" />
+    <book abbrev="CH2" />
+    <book abbrev="EZR" />
+    <book abbrev="NEH" />
+    <book abbrev="EST" />
+    <book abbrev="JOB" />
+    <book abbrev="PSA" />
+    <book abbrev="PRO" />
+    <book abbrev="ECC" />
+    <book abbrev="SNG" />
+    <book abbrev="ISA" />
+    <book abbrev="JER" />
+    <book abbrev="LAM" />
+    <book abbrev="EZE" />
+    <book abbrev="DAN" />
+    <book abbrev="HOS" />
+    <book abbrev="JOL" />
+    <book abbrev="AMO" />
+    <book abbrev="OBA" />
+    <book abbrev="JNA" />
+    <book abbrev="MIC" />
+    <book abbrev="NAH" />
+    <book abbrev="HAB" />
+    <book abbrev="ZEP" />
+    <book abbrev="HAG" />
+    <book abbrev="ZEC" />
+    <book abbrev="MAL" />
+    <book abbrev="MAT" />
+    <book abbrev="MRK" />
+    <book abbrev="LUK" />
+    <book abbrev="JHN" />
+    <book abbrev="ACT" />
+    <book abbrev="ROM" />
+    <book abbrev="CO1" />
+    <book abbrev="CO2" />
+    <book abbrev="GAL" />
+    <book abbrev="EPH" />
+    <book abbrev="PHP" />
+    <book abbrev="COL" />
+    <book abbrev="TH1" />
+    <book abbrev="TH2" />
+    <book abbrev="TI1" />
+    <book abbrev="TI2" />
+    <book abbrev="TIT" />
+    <book abbrev="PHM" />
+    <book abbrev="HEB" />
+    <book abbrev="JAM" />
+    <book abbrev="PE1" />
+    <book abbrev="PE2" />
+    <book abbrev="JN1" />
+    <book abbrev="JN2" />
+    <book abbrev="JN3" />
+    <book abbrev="JDE" />
+    <book abbrev="REV" />
+  </canonical>
+  <deuterocanonical>
+    <book abbrev="TOB" />
+    <book abbrev="JDT" />
+    <book abbrev="ESG" />
+    <book abbrev="WIS" />
+    <book abbrev="SIR" />
+    <book abbrev="BAR" />
+    <book abbrev="LJE" />
+    <book abbrev="PAZ" />
+    <book abbrev="SUS" />
+    <book abbrev="BEL" />
+    <book abbrev="MA1" />
+    <book abbrev="MA2" />
+    <book abbrev="GES" />
+    <book abbrev="LES" />
+    <book abbrev="MAN" />
+  </deuterocanonical>
+</BookOrderSystem>
+<BookOrderSystem>
+  <systemName>Hebrew</systemName>
+  <canonical>
+      <book abbrev="GEN" />
+      <book abbrev="EXO" />
+      <book abbrev="LEV" />
+      <book abbrev="NUM" />
+      <book abbrev="DEU" />
+      <book abbrev="JOS" />
+      <book abbrev="JDG" />
+      <book abbrev="RUT" />
+      <book abbrev="SA1" />
+      <book abbrev="SA2" />
+      <book abbrev="KI1" />
+      <book abbrev="KI2" />
+      <book abbrev="CH1" />
+      <book abbrev="CH2" />
+      <book abbrev="EZR" />
+      <book abbrev="NEH" />
+      <book abbrev="EST" />
+      <book abbrev="JOB" />
+      <book abbrev="PSA" />
+      <book abbrev="PRO" />
+      <book abbrev="ECC" />
+      <book abbrev="SNG" />
+      <book abbrev="ISA" />
+      <book abbrev="JER" />
+      <book abbrev="LAM" />
+      <book abbrev="EZE" />
+      <book abbrev="DAN" />
+      <book abbrev="HOS" />
+      <book abbrev="JOL" />
+      <book abbrev="AMO" />
+      <book abbrev="OBA" />
+      <book abbrev="JNA" />
+      <book abbrev="MIC" />
+      <book abbrev="NAH" />
+      <book abbrev="HAB" />
+      <book abbrev="ZEP" />
+      <book abbrev="HAG" />
+      <book abbrev="ZEC" />
+      <book abbrev="MAL" />
+  </canonical>
+</BookOrderSystem>
+</BookOrderSystems>

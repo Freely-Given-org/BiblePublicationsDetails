@@ -174,7 +174,8 @@ ALLOWED_ORGANISATIONAL_TYPES = ( 'edition', 'revision', 'translation', 'original
 ##########################################################################################################
 #
 # Readable folder paths (Writeable ones are further down)
-BOS_SOURCE_BASE_FOLDERPATH = Path( __file__ ).parent.resolve() # Folder containing this file
+BOS_SOURCE_BASE_FOLDERPATH = Path( __file__ ).parent.parent.resolve() # Folder containing this file
+
 #dPrint( 'Quiet', DEBUGGING_THIS_MODULE, f"BOS_SOURCE_BASE_FOLDERPATH = {BOS_SOURCE_BASE_FOLDERPATH}" )
 BOS_DATAFILES_FOLDERPATH = BOS_SOURCE_BASE_FOLDERPATH.joinpath( 'DataFiles/' )
 BOS_DERIVED_DATAFILES_FOLDERPATH = BOS_DATAFILES_FOLDERPATH.joinpath( 'DerivedFiles/' )
