@@ -1,5 +1,9 @@
 # Bible Publications Details
 
+[![Data checks](https://github.com/Freely-Given-org/BiblePublicationsDetails/actions/workflows/check-data.yml/badge.svg?branch=main)](https://github.com/Freely-Given-org/BiblePublicationsDetails/actions/workflows/check-data.yml)
+[![Data licence](https://img.shields.io/github/license/Freely-Given-org/BiblePublicationsDetails?label=data%20licence)](https://github.com/Freely-Given-org/BiblePublicationsDetails/blob/main/LICENSE)
+[![Programs licence: MPL-2.0](https://img.shields.io/badge/programs%20licence-MPL--2.0-blue)](https://mozilla.org/MPL/2.0/)
+
 **A detailed registry of Bible originals, translations, revisions, and publications/editions**
 
 This is part of the *Bible Organisational System* (BibleOrgSys or BOS) software package
