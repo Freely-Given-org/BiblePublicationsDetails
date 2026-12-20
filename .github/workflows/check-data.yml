@@ -44,10 +44,12 @@ jobs:
       # Includes checking for leading and trailing whitespace
       - name: Validate against the schema and the DTD
         run: xmllint --noout --relaxng derivedFiles/BiblePublicationsDetails.rng --valid sourceXML/BiblePublicationsDetails.xml
-
+      # Install this package
+      - name: Install
+        run: python3 -m pip install .
       # Includes checking for duplicated books and reference abbreviations, for bad derivedFrom and usesText links,
       #   and that includesBooks is in the order of the bookOrderSystem.
       # Still run this if a step above fails, so that all of the problems are reported together.
       - name: Run the converter's strict checks
         if: ${{ !cancelled() }}
-        run: python3 Python/BiblePublicationsDetailsConverter.py --strict --warnings
+        run: pub_details_exporter --strict --warnings

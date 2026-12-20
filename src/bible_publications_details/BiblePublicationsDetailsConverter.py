@@ -1,5 +1,4 @@
 #!/usr/bin/env -S uv run
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MPL-2.0
 #
 # BiblePublicationsDetailsConverter.py
@@ -15,16 +14,16 @@
 """
 Module handling BiblePublicationsDetails.xml to produce C and Python data tables.
 """
-
 import logging
 import os.path
 import sys
 from datetime import datetime
+from importlib.resources import files
 from pathlib import Path
 from xml.etree.ElementTree import ElementTree
 
-import BibleOrgSysGlobals
-from BibleOrgSysGlobals import vPrint
+from bible_publications_details import BibleOrgSysGlobals
+from bible_publications_details.BibleOrgSysGlobals import vPrint
 
 LAST_MODIFIED_DATE = '2026-12-17' # by RJH
 SHORT_PROGRAM_NAME = "BiblePublicationsDetailsConverter"
@@ -150,29 +149,31 @@ class BiblePublicationsDetailsConverter:
             Allows the filepath of the source XML file to be specified, otherwise uses the default.
         """
         if self._XMLTree is None: # We mustn't have already have loaded the data
-            if XMLFileOrFilepath is None:
-                XMLFileOrFilepath = self._folderpath.joinpath( self._filenameBase + '.xml' ) # Relative to module, not cwd
-                # import importlib.resources # From Python 3.7 onwards -- handles zipped resources also
-                # XMLFileOrFilepath = importlib.resources.open_text('BibleOrgSys.DataFiles', self._filenameBase + '.xml')
-
-            self._load( XMLFileOrFilepath )
+            self._load()
             if BibleOrgSysGlobals.strictCheckingFlag:
                 self._validate()
         return self
     # end of BiblePublicationsDetailsConverter.loadAndValidate
 
 
-    def _load( self, XMLFileOrFilepath ):
+    def _load( self, module: str = "bible_publications_details.source_data", filename: str ="BiblePublicationsDetails.xml" ):
         """
         Load the source XML file and remove the header from the tree.
         Also, extracts some useful elements from the header element.
         """
-        assert XMLFileOrFilepath
-        self.__XMLFileOrFilepath = XMLFileOrFilepath
+        if not module and not filename:
+            raise ValueError("Both `module` and `filename` must be valid strings to package data, or not provided and left as defaults")
+        if not module:
+            raise ValueError("`module` must be provided to `_load()`")
+        if not filename:
+            raise ValueError("`filename` must be provided to `_load()`")
+        # I'm really not sure why this is mangling?
+        self._xml_package_data = files(module).joinpath(filename)
         assert self._XMLTree is None or len(self._XMLTree)==0 # Make sure we're not doing this twice
 
-        vPrint( 'Info', DEBUGGING_THIS_MODULE, f"Loading BiblePublicationsDetails XML file from {self.__XMLFileOrFilepath!r}…" )
-        self._XMLTree = ElementTree().parse( self.__XMLFileOrFilepath )
+        vPrint( 'Info', DEBUGGING_THIS_MODULE, f"Loading BiblePublicationsDetails XML file from {self._xml_package_data!r}…" )
+        with self._xml_package_data.open() as fh:
+            self._XMLTree = ElementTree().parse( fh )
         assert len(self._XMLTree) # Fail here if we didn't load anything at all
 
         if self._XMLTree.tag  == self._treeTag:
@@ -634,7 +635,7 @@ def fullDemo() -> None:
     briefDemo()
 # end of fullDemo
 
-if __name__ == '__main__':
+def main():
     from multiprocessing import freeze_support
     freeze_support() # Multiprocessing support for frozen Windows executables
 
@@ -651,4 +652,6 @@ if __name__ == '__main__':
 
     if errorCounter.count:
         sys.exit( f"FAILED: {errorCounter.count} error(s) logged (use --errors to display them)" ) # Exit code is 1
-# end of BiblePublicationsDetailsConverter.py
+
+if __name__ == "__main__":
+    main()
