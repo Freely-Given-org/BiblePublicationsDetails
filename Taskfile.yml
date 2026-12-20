@@ -8,6 +8,23 @@ vars:
   DATA_DERIVED_DIR: '{{ .DATA_DIR }}/DerivedFiles'
 
 tasks:
+  clean:
+    cmds:
+      - rm -rf build
+  deep-clean:
+      - cmds:clean
+      - task: clean
+      - rm -rf .task
+  update:
+    vars: 
+      ARGS: '{{ .CLI_ARGS }}'
+    aliases:
+      - update-install
+      - force-install
+    cmds:
+      - task: clean
+      - python -m pip install {{ .ARGS }} {{ .TASKFILE_DIR }} 
+
   install-module:
     aliases: ["pip-install", "install-python"]
     desc: Install with pip
@@ -16,52 +33,23 @@ tasks:
     status:
       - pip show bible-publications-details
 
-  promote-derived-files:
-    aliases:
-      - promote-derived
-      - promote
-    sources:
-      - 'DataFiles/DerivedFiles/*/*'
-    cmds:
-      - for: sources
-        task: 'promote-datafile-{{ .ITEM }}'
-
-  promote-datafile-*:
-    vars:
-      DATAFILE: '{{ index .MATCH 0 }}'
-      DEST: '{{ .DERIVED_DIR }}/{{ base ( dir .DATAFILE ) }}/{{ base .DATAFILE }}'
-    generates:
-      - '{{ .DEST }}'
-    sources: 
-      - '{{ .DATAFILE }}'
-    cmds:
-      - 'install {{ .DATAFILE }} {{ .DEST }}'
-  check-order-systems:
-    aliases:
-      - check-os
-    deps:
-      - install
-    cmds:
-      - export_order_systems
-
-  export-order-systems:
-    aliases:
-      - export-os
+  ci-check:
     deps:
       - install-module
     cmds:
-      - export_order_systems -x
+      - xmllint --noout --relaxng derivedFiles/BiblePublicationsDetails.rng --valid sourceXML/BiblePublicationsDetails.xml
+      - python3 Python/BiblePublicationsDetailsConverter.py --strict --warnings
 
-  check-pubs-details:
+  check:
     deps:
       - install-module
     cmds:
       - export_order_systems
 
-  export-pubs-details:
+  export:
     aliases:
-      - export-os
+      - export-pubs-details
     deps:
       - install-module
     cmds:
-      - export_order_systems -x
+      - pub_details_exporter -x

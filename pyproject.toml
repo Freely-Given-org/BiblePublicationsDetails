@@ -30,18 +30,18 @@ Repository = "https://github.com/Freely-Given-org/BiblePublicationsDetails"
 "Bug Tracker" = "https://github.com/Freely-Given-org/BiblePublicationsDetails/issues"
 
 [project.scripts]
-export_order_systems = "order_systems.converter:main"
+pub_details_exporter = "bible_publications_details.BiblePublicationsDetailsConverter:main"
 
 [tool.setuptools]
 include-package-data = false
-packages = ["bible_publication_details", "bible_publication_details.data", "bible_publication_details.source_data"]
+packages = ["bible_publications_details", "bible_publications_details.data", "bible_publications_details.source_data"]
 py-modules = ["BibleOrgSysGlobals"]
 
 [tool.setuptools.package-dir]
-bible_publication_details = "Python"
-"bible_publication_details.data" = "derivedFiles"
-"bible_publication_details.source_data" = "sourceXML"
+bible_publications_details = "Python"
+"bible_publications_details.data" = "derivedFiles"
+"bible_publications_details.source_data" = "sourceXML"
 
 [tool.setuptools.package-data]
-"bible_publication_details.source_data" = ["BiblePublicationsDetails.*"]
-"bible_publication_details.data" = ["BiblePublicationsDetails*"]
+"bible_publications_details.source_data" = ["BiblePublicationsDetails.*"]
+"bible_publications_details.data" = ["BiblePublicationsDetails*"]

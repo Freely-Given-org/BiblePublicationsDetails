@@ -20,6 +20,21 @@ or NIV for New International Version.
 However there’s also different translations, revisions, and editions
 so KJB-1611 is quite different from KJB-1769.
 
+## Usage
+
+### Data files
+The source and derived data files are packaged when  pip builds this package. 
+In order to access them in your code, use `importlib.resources.files`:
+```
+from importlib.resources import files
+
+# Source data is in the `.source_data` subpackage
+rnc_content = files('bible_publications_details.source_data').joinpath("BiblePublicationsDetails.rnc").read_text()
+
+# Derived data is in the `.data` subpackage
+prev_generated = files("bible_publications_details.data").joinpath("BiblePublicationsDetails_Tables.json").read_text()
+```
+
 ## History
 
 Most Bible study software displays multiple different Bible versions
