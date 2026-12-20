@@ -52,4 +52,4 @@ jobs:
       # Still run this if a step above fails, so that all of the problems are reported together.
       - name: Run the converter's strict checks
         if: ${{ !cancelled() }}
-        run: python3 Python/BiblePublicationsDetailsConverter.py --strict --warnings
+        run: pub_details_exporter --strict --warnings
