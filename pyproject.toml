@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bible_publications_details"
+dynamic = ["version"]
+dependencies = [
+  "lxml ~= 6.2",
+  "rnc2rng ~= 2.9"
+]
+requires-python = ">=3.13"
+authors = [
+  {name="Robert H", email="Freely.Given.org@gmail.com"},
+  {name = "Dandelion Good", email = "dandeliongood@proton.me"},
+]
+description = "structured data about publications of the Bible, and library for accessing said data"
+readme = "README.md"
+license = "CC0-1.0"
+license-files = ["LICENSE"]
+keywords = ["Bible", "religion"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python"
+]
+
+[project.urls]
+Homepage = "https://https://freely-given.org/"
+Repository = "https://github.com/Freely-Given-org/BiblePublicationsDetails"
+"Bug Tracker" = "https://github.com/Freely-Given-org/BiblePublicationsDetails/issues"
+
+[project.scripts]
+export_order_systems = "order_systems.converter:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["bible_publication_details", "bible_publication_details.data", "bible_publication_details.source_data"]
+py-modules = ["BibleOrgSysGlobals"]
+
+[tool.setuptools.package-dir]
+bible_publication_details = "Python"
+"bible_publication_details.data" = "derivedFiles"
+"bible_publication_details.source_data" = "sourceXML"
+
+[tool.setuptools.package-data]
+"bible_publication_details.source_data" = ["BiblePublicationsDetails.*"]
+"bible_publication_details.data" = ["BiblePublicationsDetails*"]

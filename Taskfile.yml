@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+vars:
+  DERIVED_DIR: '{{ .TASKFILE_DIR }}/derivedFiles'
+  DATA_DIR: '{{ .TASKFILE_DIR }}/DataFiles'
+  DATA_DERIVED_DIR: '{{ .DATA_DIR }}/DerivedFiles'
+
+tasks:
+  install-module:
+    aliases: ["pip-install", "install-python"]
+    desc: Install with pip
+    cmds:
+      - python3 -m pip install {{ .TASKFILE_DIR }}
+    status:
+      - pip show bible-publications-details
+
+  promote-derived-files:
+    aliases:
+      - promote-derived
+      - promote
+    sources:
+      - 'DataFiles/DerivedFiles/*/*'
+    cmds:
+      - for: sources
+        task: 'promote-datafile-{{ .ITEM }}'
+
+  promote-datafile-*:
+    vars:
+      DATAFILE: '{{ index .MATCH 0 }}'
+      DEST: '{{ .DERIVED_DIR }}/{{ base ( dir .DATAFILE ) }}/{{ base .DATAFILE }}'
+    generates:
+      - '{{ .DEST }}'
+    sources: 
+      - '{{ .DATAFILE }}'
+    cmds:
+      - 'install {{ .DATAFILE }} {{ .DEST }}'
+  check-order-systems:
+    aliases:
+      - check-os
+    deps:
+      - install
+    cmds:
+      - export_order_systems
+
+  export-order-systems:
+    aliases:
+      - export-os
+    deps:
+      - install-module
+    cmds:
+      - export_order_systems -x
+
+  check-pubs-details:
+    deps:
+      - install-module
+    cmds:
+      - export_order_systems
+
+  export-pubs-details:
+    aliases:
+      - export-os
+    deps:
+      - install-module
+    cmds:
+      - export_order_systems -x
