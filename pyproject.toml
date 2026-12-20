@@ -33,12 +33,11 @@ Repository = "https://github.com/Freely-Given-org/BiblePublicationsDetails"
 pub_details_exporter = "bible_publications_details.BiblePublicationsDetailsConverter:main"
 
 [tool.setuptools]
-include-package-data = false
+include-package-data = true
 packages = ["bible_publications_details", "bible_publications_details.data", "bible_publications_details.source_data"]
-py-modules = ["BibleOrgSysGlobals"]
 
 [tool.setuptools.package-dir]
-bible_publications_details = "Python"
+"" = "src"
 "bible_publications_details.data" = "derivedFiles"
 "bible_publications_details.source_data" = "sourceXML"
 
