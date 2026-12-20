@@ -1,5 +1,4 @@
 #!/usr/bin/env -S uv run
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MPL-2.0
 #
 # BiblePublicationsDetails.py
@@ -31,11 +30,12 @@ BiblePublicationsDetails class:
 """
 import json
 import logging
-from pathlib import Path
+from importlib.resources import files
 from typing import Any, Self
 
-import BibleOrgSysGlobals
-from BibleOrgSysGlobals import fnPrint, vPrint
+from . import BibleOrgSysGlobals
+from .BibleOrgSysGlobals import fnPrint, vPrint
+from .BiblePublicationsDetailsConverter import BiblePublicationsDetailsConverter
 
 LAST_MODIFIED_DATE = '2026-12-16' # by RJH
 SHORT_PROGRAM_NAME = "BiblePublicationsDetails"
@@ -44,10 +44,6 @@ PROGRAM_VERSION = '0.40'
 PROGRAM_NAME_VERSION = f'{SHORT_PROGRAM_NAME} v{PROGRAM_VERSION}'
 
 DEBUGGING_THIS_MODULE = False
-
-
-JSON_FILEPATH = Path( __file__ ).resolve().parent.parent.joinpath( 'derivedFiles/BiblePublicationsDetails_Tables.json' )
-
 
 
 class BiblePublicationsDetails:
@@ -74,11 +70,10 @@ class BiblePublicationsDetails:
         """
         if not self.__dataDict: # Don't do this unnecessarily
             if XMLFileOrFilepath is None:
-                vPrint( 'Info', DEBUGGING_THIS_MODULE, f"Loading JSON file {JSON_FILEPATH}…" )
-                with open( JSON_FILEPATH, 'rt', encoding='utf-8' ) as jsonFile:
+                vPrint( 'Info', DEBUGGING_THIS_MODULE, "Loading JSON file from pacakge data" )
+                with files("bible_publications_details.data").joinpath("BiblePublicationsDetails_Tables.json").open() as jsonFile:
                     self.__dataDict, self.__indexDict, _combinedIndexDict = json.load( jsonFile )
             else: # We have to load the XML (much slower)
-                from BiblePublicationsDetailsConverter import BiblePublicationsDetailsConverter
                 bpdc = BiblePublicationsDetailsConverter().loadAndValidate( XMLFileOrFilepath )
                 self.__dataDict, self.__indexDict, _combinedIndexDict = bpdc.importDataToPython()
             for details in self.__dataDict.values():

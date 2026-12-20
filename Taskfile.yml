@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+vars:
+  DERIVED_DIR: '{{ .TASKFILE_DIR }}/derivedFiles'
+  DATA_DIR: '{{ .TASKFILE_DIR }}/DataFiles'
+  DATA_DERIVED_DIR: '{{ .DATA_DIR }}/DerivedFiles'
+
+tasks:
+  clean:
+    cmds:
+      - rm -rf build
+  deep-clean:
+      - cmds:clean
+      - task: clean
+      - rm -rf .task
+  update:
+    vars: 
+      ARGS: '{{ .CLI_ARGS }}'
+    aliases:
+      - update-install
+      - force-install
+    cmds:
+      - task: clean
+      - python -m pip install {{ .ARGS }} {{ .TASKFILE_DIR }} 
+
+  install-module:
+    aliases: ["pip-install", "install-python"]
+    desc: Install with pip
+    cmds:
+      - python3 -m pip install {{ .TASKFILE_DIR }}
+    status:
+      - pip show bible-publications-details
+
+  ci-check:
+    deps:
+      - install-module
+    cmds:
+      - xmllint --noout --relaxng derivedFiles/BiblePublicationsDetails.rng --valid sourceXML/BiblePublicationsDetails.xml
+      - python3 Python/BiblePublicationsDetailsConverter.py --strict --warnings
+
+  check:
+    deps:
+      - install-module
+    cmds:
+      - export_order_systems
+
+  export:
+    aliases:
+      - export-pubs-details
+    deps:
+      - install-module
+    cmds:
+      - pub_details_exporter -x
